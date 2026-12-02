@@ -194,11 +194,11 @@ def _route_generic(c, previous):
         return CONSTRUCTOR_PERFORMANCE
     if c["race"] or c["circuit"]:
         return RACE_FACTS
+    if c["pronoun_driver"]:
+        return DRIVER_PERFORMANCE
     if previous and previous.get("intent") in (DRIVER_PERFORMANCE, CONSTRUCTOR_PERFORMANCE,
                                                HEAD_TO_HEAD, RACE_FACTS, SEASON_HISTORY):
         return previous["intent"]
-    if c["pronoun_driver"]:
-        return DRIVER_PERFORMANCE
     if c["time"]:
         return SEASON_HISTORY
     return DRIVER_PERFORMANCE
