@@ -1,0 +1,308 @@
+{
+  "driver_performance": {
+    "wins": [
+      "How many races did Max Verstappen win in 2022?",
+      "Number of victories for Fernando Alonso in his career",
+      "How many grands prix has Sebastian Vettel won at Singapore?",
+      "Did Jenson Button win many races in 2009?"
+    ],
+    "points": [
+      "How many points did Charles Leclerc score in 2019?",
+      "Total points for Valtteri Bottas between 2017 and 2021",
+      "What was Nico Rosberg's points tally in 2016?",
+      "How many championship points did Daniel Ricciardo get at McLaren?"
+    ],
+    "podiums": [
+      "How many podiums did Lando Norris get in 2021?",
+      "How often did Sergio Perez finish in the top three in 2023?",
+      "Podium count for Kimi Raikkonen since 2010",
+      "How many podium finishes did Mark Webber have?"
+    ],
+    "avg_finish": [
+      "What was George Russell's average finishing position in 2022?",
+      "Where did Carlos Sainz usually finish in 2021?",
+      "Average race result of Esteban Ocon after 2018",
+      "On average where did Pierre Gasly end up in races in 2020?"
+    ],
+    "summary": [
+      "How did Lewis Hamilton do in 2018?",
+      "How well did Yuki Tsunoda perform in 2023?",
+      "Give me Michael Schumacher's results in 2002",
+      "Show me Nico Hulkenberg's career statistics"
+    ]
+  },
+  "constructor_performance": {
+    "points": [
+      "How many points did Mercedes score in 2019?",
+      "Total constructor points for McLaren from 2018 to 2020",
+      "What was Aston Martin's points haul in 2023?",
+      "How many points did Williams collect in 2014?"
+    ],
+    "wins": [
+      "How many races did Red Bull win in 2023?",
+      "Number of victories for Ferrari in 2004",
+      "How many grands prix did Brawn win?",
+      "Race wins for Renault between 2005 and 2006"
+    ],
+    "podiums": [
+      "How many podiums did Ferrari get in 2022?",
+      "How often were Alpine cars in the top three in 2021?",
+      "Podium count for Racing Point in 2020",
+      "How many podium finishes did Lotus F1 score in 2013?"
+    ],
+    "reliability": [
+      "How reliable was Haas in 2019?",
+      "How many retirements did McLaren have in 2017?",
+      "How many DNFs did Sauber have since 2015?",
+      "How many mechanical failures did Toro Rosso have in 2016?"
+    ],
+    "summary": [
+      "What kind of season did Mercedes have in 2013?",
+      "How good was Red Bull in 2011?",
+      "Give me Ferrari's results for 2017",
+      "Show me Williams' statistics between 1990 and 1995"
+    ]
+  },
+  "head_to_head": {
+    "finish_ahead": [
+      "Who finished ahead more often, Hamilton or Bottas in 2019?",
+      "Did Leclerc beat Sainz more often in races in 2022?",
+      "Between Alonso and Massa, who finished in front more times?",
+      "Who came out on top in races, Norris or Piastri in 2023?"
+    ],
+    "quali_ahead": [
+      "Who outqualified who more often, Verstappen or Perez in 2022?",
+      "Was Russell quicker than Hamilton in qualifying in 2023?",
+      "Qualifying head to head between Senna and Prost in 1989",
+      "Who started ahead more often, Ricciardo or Verstappen in 2018?"
+    ],
+    "points": [
+      "Who scored more points, Vettel or Webber in 2010?",
+      "Compare the points of Rosberg and Hamilton in 2016",
+      "Did Gasly or Ocon get more points in 2022?",
+      "Points comparison between Raikkonen and Alonso in 2014"
+    ],
+    "shared_races": [
+      "How many races did Hamilton and Alonso both take part in?",
+      "In how many grands prix did Schumacher and Barrichello race together?",
+      "Number of races shared by Button and Hamilton",
+      "How many times were Sainz and Norris on the same grid?"
+    ],
+    "summary": [
+      "Compare Leclerc and Verstappen in 2019",
+      "Hamilton versus Rosberg head to head",
+      "Russell against Albon in 2019",
+      "How did Bottas stack up against Hamilton?"
+    ]
+  },
+  "race_facts": {
+    "winner": [
+      "Who won the 2019 German Grand Prix?",
+      "Winner of the Monaco Grand Prix in 2008",
+      "Which driver took victory at the 2012 European Grand Prix?",
+      "Who won the race in Baku in 2021?"
+    ],
+    "podium": [
+      "Who stood on the podium at the 2020 Turkish Grand Prix?",
+      "Top three finishers of the 2021 Brazilian Grand Prix",
+      "Who finished second and third at Suzuka in 2019?",
+      "Give me the podium of the 2016 Spanish Grand Prix"
+    ],
+    "races_at_circuit": [
+      "How many grands prix have been held at Spa?",
+      "How many times has Silverstone hosted a race?",
+      "Number of races at the Hungaroring",
+      "How many Formula 1 races took place at Imola?"
+    ],
+    "circuit_location": [
+      "Where is the Interlagos circuit?",
+      "In which country is the Red Bull Ring located?",
+      "Which city is Albert Park in?",
+      "Where can I find Marina Bay?"
+    ],
+    "summary": [
+      "Tell me about the 2021 Abu Dhabi Grand Prix",
+      "What happened at the 2010 Canadian Grand Prix?",
+      "Tell me about Zandvoort",
+      "Info about the Hungarian Grand Prix in 2014"
+    ]
+  },
+  "qualifying_grid": {
+    "poles": [
+      "Total number of pole positions for Hamilton",
+      "Number of poles for Leclerc in 2019",
+      "How often did Vettel qualify on pole in 2011?",
+      "How many times did Senna start from pole in his career?"
+    ],
+    "q3_appearances": [
+      "How many times did Stroll reach Q3 in 2023?",
+      "Number of Q3 appearances for Magnussen in 2018",
+      "How often did Zhou make it into the final qualifying session?",
+      "How many top ten qualifying results did Albon get in 2022?"
+    ],
+    "grid_gain": [
+      "Who gained the most positions from the grid at the 2021 Hungarian Grand Prix?",
+      "Which driver made up the most places at Silverstone in 2022?",
+      "How many positions were gained at the 2023 Las Vegas Grand Prix?",
+      "Biggest climb from the starting grid at the 2016 Chinese Grand Prix"
+    ],
+    "pole_sitter": [
+      "Who was on pole at the 2018 Belgian Grand Prix?",
+      "Who qualified fastest for the 2022 Saudi Arabian Grand Prix?",
+      "Pole sitter of the 2014 Russian Grand Prix",
+      "Who started first at the 2011 Korean Grand Prix?"
+    ],
+    "summary": [
+      "Tell me about Verstappen's qualifying in 2023",
+      "How was Norris in qualifying in 2020?",
+      "Qualifying results of the 2017 Mexican Grand Prix",
+      "Show me the starting grid stats for Hamilton"
+    ]
+  },
+  "pit_stops": {
+    "fastest_stop": [
+      "What was the quickest pit stop at the 2019 Brazilian Grand Prix?",
+      "Fastest stop of the 2021 season",
+      "Shortest pit stop at Monza in 2020",
+      "What was the best pit stop time at the 2022 Dutch Grand Prix?"
+    ],
+    "avg_stops": [
+      "How many pit stops did drivers make on average in 2018?",
+      "Average number of stops per driver at the 2023 Qatar Grand Prix",
+      "Mean pit stops per race in 2016",
+      "On average how many times did cars pit at Bahrain in 2021?"
+    ],
+    "driver_stops": [
+      "How many times did Alonso pit at the 2022 Australian Grand Prix?",
+      "How many stops did Perez make at Monaco in 2021?",
+      "Pit stops of Hamilton at the 2016 Malaysian Grand Prix",
+      "How long were Gasly's stops at the 2020 Italian Grand Prix?"
+    ],
+    "team_fastest": [
+      "What was Red Bull's fastest pit stop in 2019?",
+      "Which team had the quickest stop at the 2021 Brazilian Grand Prix?",
+      "Fastest pit stop by Williams in 2016",
+      "Best stop time for McLaren at the 2023 Qatar Grand Prix"
+    ],
+    "summary": [
+      "Tell me about the pit stops at the 2022 British Grand Prix",
+      "Pit stop stats for 2020",
+      "How did the stops go at the 2019 German Grand Prix?",
+      "Pit lane summary of the 2023 Japanese Grand Prix"
+    ]
+  },
+  "season_history": {
+    "points_leader": [
+      "Who won the drivers' championship in 2007?",
+      "Who was world champion in 1992?",
+      "Who had the most points in 2012?",
+      "Who topped the standings in 2000?"
+    ],
+    "drivers_count": [
+      "How many drivers took part in 2016?",
+      "Number of drivers who raced in 1985",
+      "How many different drivers started a race in 2021?",
+      "How many drivers were on the grid during 2003?"
+    ],
+    "team_changes": [
+      "Which drivers switched teams between 2018 and 2019?",
+      "Who moved to a new team from 2021 to 2022?",
+      "List the driver transfers between 2013 and 2014",
+      "Which drivers changed constructors between 2016 and 2017?"
+    ],
+    "constructor_leader": [
+      "Which team won the constructors' title in 2010?",
+      "Who were the constructors' champions in 1998?",
+      "Which constructor scored the most points in 2015?",
+      "Top team of the 2003 season"
+    ],
+    "summary": [
+      "Tell me about the 2005 season",
+      "Give me an overview of 1976",
+      "What happened in the 2009 season?",
+      "Summary of the 1988 championship"
+    ]
+  },
+  "driver_profile": {
+    "nationality": [
+      "What nationality is Kevin Magnussen?",
+      "Where is Oscar Piastri from?",
+      "Which country does Nico Hulkenberg represent?",
+      "Is Valtteri Bottas Finnish?"
+    ],
+    "age_dob": [
+      "When was Lando Norris born?",
+      "How old is Fernando Alonso?",
+      "What is Charles Leclerc's date of birth?",
+      "Birthday of Ayrton Senna"
+    ],
+    "debut": [
+      "When did Lewis Hamilton make his Formula 1 debut?",
+      "What was Max Verstappen's first race?",
+      "In which race did Logan Sargeant start his career?",
+      "Where did Kimi Raikkonen first race in F1?"
+    ],
+    "first_win": [
+      "When was George Russell's first win?",
+      "Where did Sebastian Vettel take his first victory?",
+      "Which race was Carlos Sainz's maiden win?",
+      "What was Pierre Gasly's first grand prix win?"
+    ],
+    "summary": [
+      "Who is Alexander Albon?",
+      "Tell me about Jenson Button",
+      "Give me a profile of Juan Manuel Fangio",
+      "Who was Jim Clark?"
+    ]
+  },
+  "podium_prediction": {
+    "none": [
+      "Will Norris finish on the podium at the 2024 Italian Grand Prix?",
+      "Predict whether Leclerc gets a podium at Monaco 2024",
+      "Can Hamilton make the top three at Silverstone in 2024 if he starts fourth?",
+      "What are the chances Verstappen finishes in the top 3 at the 2024 Dutch Grand Prix?",
+      "Is Piastri likely to get a podium at the 2024 Azerbaijan Grand Prix?",
+      "Predict Sainz at the 2024 Mexican Grand Prix starting from P2",
+      "Would Russell be on the podium in Las Vegas 2024 if he qualified on pole?",
+      "Probability of Perez getting a podium at the 2024 Chinese Grand Prix",
+      "Will Alonso podium at the 2024 Saudi Arabian Grand Prix starting 6th?",
+      "Forecast whether Norris ends up top three at Abu Dhabi 2024",
+      "If Leclerc qualifies third at Monza 2024, will he finish on the podium?",
+      "How likely is Hamilton to finish top 3 at Spa in 2024?",
+      "Podium prediction for Verstappen at the 2024 Brazilian Grand Prix",
+      "Does Piastri have a good chance of a podium at Hungary 2024 from P5?",
+      "Estimate if Sainz will be on the podium at the 2024 Australian Grand Prix",
+      "Odds of Russell finishing on the podium at the 2024 Austrian Grand Prix",
+      "Is Norris going to make the podium at Singapore 2024?",
+      "Predict a podium for Perez at the 2024 Japanese Grand Prix",
+      "Could Hamilton reach the podium at Interlagos in 2024 starting tenth?",
+      "Will Leclerc get a top three finish at the 2024 Bahrain Grand Prix?"
+    ]
+  },
+  "out_of_scope": {
+    "none": [
+      "What is the weather like in Monaco today?",
+      "Who won the 2022 FIFA World Cup?",
+      "How much does Lewis Hamilton earn per year?",
+      "Write a Python function to reverse a list",
+      "Tell me a joke",
+      "What is the capital of Australia?",
+      "Recommend a good movie to watch tonight",
+      "How do I cook pasta?",
+      "Who is the current president of the United States?",
+      "What is the best MotoGP bike?",
+      "How fast does a Formula 1 car go?",
+      "Who is Max Verstappen's girlfriend?",
+      "How much do tickets for the Monaco Grand Prix cost?",
+      "What engine does Ferrari use this year?",
+      "Which tyres are best in the rain?",
+      "How many Instagram followers does Charles Leclerc have?",
+      "Translate hello into French",
+      "What is the price of Bitcoin?",
+      "How tall is Lando Norris?",
+      "Who will win the NBA finals?",
+      "Hello, how are you?",
+      "What is the meaning of life?"
+    ]
+  }
+}
