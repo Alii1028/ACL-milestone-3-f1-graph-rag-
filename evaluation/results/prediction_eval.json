@@ -1,0 +1,479 @@
+[
+ {
+  "id": "PR1",
+  "mode": "chat",
+  "why": "pole sitter, expected confident podium",
+  "driver": "max_verstappen",
+  "race": "2023 Monaco Grand Prix",
+  "user_fields": [],
+  "refused": false,
+  "grid": 1,
+  "probability": 0.7355,
+  "predicted": "podium",
+  "actual": "1",
+  "actual_podium": 1,
+  "up": [
+   [
+    "Starting grid position",
+    0.318
+   ],
+   [
+    "Driver's podium rate, last 5 starts",
+    0.1832
+   ],
+   [
+    "Team's average finish, last 5 races",
+    0.0554
+   ]
+  ],
+  "down": [
+   [
+    "Driver's average finish, last 5 starts",
+    -0.0207
+   ],
+   [
+    "Driver's finishing rate, last 10 starts",
+    -0.0132
+   ],
+   [
+    "Driver's championship points before the race (official standings, sprints included)",
+    -0.0076
+   ]
+  ],
+  "facts": [
+   "pre_driver_at_circuit",
+   "pre_constructor_reliability",
+   "pre_driver_recent_results",
+   "pre_driver_season_so_far"
+  ],
+  "explanation": "The model gives Max Verstappen a 73.6% chance of a podium at the 2023 Monaco Grand Prix, above its 19% threshold, so it predicts a podium. Pushing the estimate up: Starting grid position (1, +31.8 percentage points); Driver's podium rate, last 5 starts (1.00, +18.3 percentage points); Team's average finish, last 5 races (1.8, +5.5 percentage points). Pulling it down: Driver's average finish, last 5 starts (1.4, -2.1 percentage points); Driver's finishing rate, last 10 starts (1.00, -1.3 percentage points); Driver's championship points before the race (official standings, sprints included) (119, -0.8 percentage points). These are the signals the model relies on; they do not decide the race.",
+  "source": "fallback",
+  "fidelity": 1.0,
+  "causal": [],
+  "prompt": "CONTEXT\nDriver: Max Verstappen\nRace: 2023 Monaco Grand Prix (date 2023-05-28)\nTeam: Red Bull\nModel: Milestone 1 Shallow Neural Network, trained on 2003-2019 races.\nAverage model estimate over typical drivers (SHAP base value): 14.3%\nPredicted podium probability: 73.6%\nDecision threshold: 19% -> predicted class: podium\n\nInput values for this driver and race:\n- Starting grid position: 1\n- Pit-lane start: no\n- Qualifying gap to pole: 0.00%\n- Has a qualifying lap time: yes\n- Took part in qualifying: yes\n- Grid minus qualifying position: 0\n- Driver's championship points before the race (official standings, sprints included): 119\n- Driver's wins this season before the race: 3\n- Driver already in this season's standings: yes\n- Team's wins this season before the race: 5\n- Team already in this season's standings: yes\n- Driver's podium rate, last 5 starts: 1.00\n- Driver's average finish, last 5 starts: 1.4\n- Driver's first start: no\n- Team's podium rate, last 5 races: 0.90\n- Team's average finish, last 5 races: 1.8\n- Team's first race: no\n- Team's mechanical retirement rate, last 10 races: 0.00\n- Driver's finishing rate, last 10 starts: 1.00\n\nInputs that pushed the probability UP the most (local SHAP contributions):\n- Starting grid position = 1: +31.8 percentage points\n- Driver's podium rate, last 5 starts = 1.00: +18.3 percentage points\n- Team's average finish, last 5 races = 1.8: +5.5 percentage points\n\nInputs that pushed the probability DOWN the most:\n- Driver's average finish, last 5 starts = 1.4: -2.1 percentage points\n- Driver's finishing rate, last 10 starts = 1.00: -1.3 percentage points\n- Driver's championship points before the race (official standings, sprints included) = 119: -0.8 percentage points\n\nWhat the model relies on most across many races (Milestone 1 global SHAP importance):\n- Starting grid position (mean |SHAP| 0.105)\n- Driver's podium rate, last 5 starts (mean |SHAP| 0.029)\n- Driver's wins this season before the race (mean |SHAP| 0.023)\n- Qualifying gap to pole (mean |SHAP| 0.017)\n- Team's average finish, last 5 races (mean |SHAP| 0.015)\n\nKnowledge-graph facts from races BEFORE this one:\n- The driver's record at this circuit in races before the scored race.\n    {\"Driver\": \"Max Verstappen\", \"Circuit\": \"Circuit de Monaco\", \"Previous_Starts_Here\": 7, \"Wins_Here\": 1, \"Podiums_Here\": 2, \"Best_Finish_Here\": 1, \"Avg_Finish_Here\": 8.29, \"Last_Race_Here\": \"2022-05-29\"}\n- The team's reliability over its last 20 entries before the scored race. (scope: Last 20 entries of the team (both cars) before the scored race; classified = 'Finished' or '+N Laps'.)\n    {\"Constructor\": \"Red Bull\", \"Entries\": 20, \"Classified\": 20, \"Reliability\": 1.0, \"From_Date\": \"2022-10-09\", \"To_Date\": \"2023-05-07\"}\n- The driver's last five results before the scored race.\n    {\"Date\": \"2023-05-07\", \"Race\": \"Miami Grand Prix\", \"Constructor\": \"Red Bull\", \"Grid\": 9, \"Finish\": \"1\", \"Points\": 26.0, \"Status\": \"Finished\"}\n    {\"Date\": \"2023-04-30\", \"Race\": \"Azerbaijan Grand Prix\", \"Constructor\": \"Red Bull\", \"Grid\": 2, \"Finish\": \"2\", \"Points\": 18.0, \"Status\": \"Finished\"}\n    {\"Date\": \"2023-04-02\", \"Race\": \"Australian Grand Prix\", \"Constructor\": \"Red Bull\", \"Grid\": 1, \"Finish\": \"1\", \"Points\": 25.0, \"Status\": \"Finished\"}\n    {\"Date\": \"2023-03-19\", \"Race\": \"Saudi Arabian Grand Prix\", \"Constructor\": \"Red Bull\", \"Grid\": 15, \"Finish\": \"2\", \"Points\": 19.0, \"Status\": \"Finished\"}\n    {\"Date\": \"2023-03-05\", \"Race\": \"Bahrain Grand Prix\", \"Constructor\": \"Red Bull\", \"Grid\": 1, \"Finish\": \"1\", \"Points\": 25.0, \"Status\": \"Finished\"}\n- The driver's season so far: races, points, wins and podiums before the scored race. (scope: Points are Grand Prix points only (sprint races are not in the knowledge graph) and are raw sums of points scored, without historical dropped-score rules.)\n    {\"Driver\": \"Max Verstappen\", \"Season\": 2023, \"Races_So_Far\": 5, \"Points_So_Far\": 113.0, \"Wins_So_Far\": 3, \"Podiums_So_Far\": 5}\n\nTASK\nWrite a short explanation (at most 150 words) of the prediction above for a non-technical Formula 1 fan.\nRules:\n1. Start with the predicted podium probability and the predicted class, quoting the numbers exactly.\n2. Name the inputs that pushed the probability UP and the ones that pushed it DOWN, and say roughly by how much,\n   using the percentage-point values given. Use the plain-language input names, not the code names.\n3. Describe contributions as what the model relies on (\"the model leans on...\", \"this is associated with a\n   higher estimate\"). Never say an input causes, leads to, guarantees or makes a podium happen.\n4. You may add at most two supporting facts from the knowledge-graph facts, and only if they are listed there.\n   They describe races before this one; say so.\n5. Do not invent any input, value, race, name or number that is not in the context. If a fact section says\n   there is no data, do not mention it.\n6. Do not mention the actual race result; it is not given to you."
+ },
+ {
+  "id": "PR2",
+  "mode": "chat",
+  "why": "P5 start, probability just above the 0.19 threshold",
+  "driver": "norris",
+  "race": "2024 Miami Grand Prix",
+  "user_fields": [],
+  "refused": false,
+  "grid": 5,
+  "probability": 0.2276,
+  "predicted": "podium",
+  "actual": "1",
+  "actual_podium": 1,
+  "up": [
+   [
+    "Qualifying gap to pole",
+    0.0337
+   ],
+   [
+    "Starting grid position",
+    0.0307
+   ],
+   [
+    "Driver's podium rate, last 5 starts",
+    0.0239
+   ]
+  ],
+  "down": [
+   [
+    "Driver's wins this season before the race",
+    -0.0107
+   ],
+   [
+    "Driver's finishing rate, last 10 starts",
+    -0.0077
+   ],
+   [
+    "Team's mechanical retirement rate, last 10 races",
+    -0.0075
+   ]
+  ],
+  "facts": [
+   "pre_driver_at_circuit",
+   "pre_constructor_reliability",
+   "pre_driver_recent_results",
+   "pre_driver_season_so_far"
+  ],
+  "explanation": "The model gives Lando Norris a 22.8% chance of a podium at the 2024 Miami Grand Prix, above its 19% threshold, so it predicts a podium. Pushing the estimate up: Qualifying gap to pole (0.40%, +3.4 percentage points); Starting grid position (5, +3.1 percentage points); Driver's podium rate, last 5 starts (0.40, +2.4 percentage points). Pulling it down: Driver's wins this season before the race (0, -1.1 percentage points); Driver's finishing rate, last 10 starts (0.90, -0.8 percentage points); Team's mechanical retirement rate, last 10 races (0.05, -0.8 percentage points). These are the signals the model relies on; they do not decide the race.",
+  "source": "fallback",
+  "fidelity": 1.0,
+  "causal": [],
+  "prompt": "CONTEXT\nDriver: Lando Norris\nRace: 2024 Miami Grand Prix (date 2024-05-05)\nTeam: McLaren\nModel: Milestone 1 Shallow Neural Network, trained on 2003-2019 races.\nAverage model estimate over typical drivers (SHAP base value): 14.3%\nPredicted podium probability: 22.8%\nDecision threshold: 19% -> predicted class: podium\n\nInput values for this driver and race:\n- Starting grid position: 5\n- Pit-lane start: no\n- Qualifying gap to pole: 0.40%\n- Has a qualifying lap time: yes\n- Took part in qualifying: yes\n- Grid minus qualifying position: 0\n- Driver's championship points before the race (official standings, sprints included): 58\n- Driver's wins this season before the race: 0\n- Driver already in this season's standings: yes\n- Team's wins this season before the race: 0\n- Team already in this season's standings: yes\n- Driver's podium rate, last 5 starts: 0.40\n- Driver's average finish, last 5 starts: 4.8\n- Driver's first start: no\n- Team's podium rate, last 5 races: 0.20\n- Team's average finish, last 5 races: 5.6\n- Team's first race: no\n- Team's mechanical retirement rate, last 10 races: 0.05\n- Driver's finishing rate, last 10 starts: 0.90\n\nInputs that pushed the probability UP the most (local SHAP contributions):\n- Qualifying gap to pole = 0.40%: +3.4 percentage points\n- Starting grid position = 5: +3.1 percentage points\n- Driver's podium rate, last 5 starts = 0.40: +2.4 percentage points\n\nInputs that pushed the probability DOWN the most:\n- Driver's wins this season before the race = 0: -1.1 percentage points\n- Driver's finishing rate, last 10 starts = 0.90: -0.8 percentage points\n- Team's mechanical retirement rate, last 10 races = 0.05: -0.8 percentage points\n\nWhat the model relies on most across many races (Milestone 1 global SHAP importance):\n- Starting grid position (mean |SHAP| 0.105)\n- Driver's podium rate, last 5 starts (mean |SHAP| 0.029)\n- Driver's wins this season before the race (mean |SHAP| 0.023)\n- Qualifying gap to pole (mean |SHAP| 0.017)\n- Team's average finish, last 5 races (mean |SHAP| 0.015)\n\nKnowledge-graph facts from races BEFORE this one:\n- The driver's record at this circuit in races before the scored race.\n    {\"Driver\": \"Lando Norris\", \"Circuit\": \"Miami International Autodrome\", \"Previous_Starts_Here\": 2, \"Wins_Here\": 0, \"Podiums_Here\": 0, \"Best_Finish_Here\": 17, \"Avg_Finish_Here\": 18.0, \"Last_Race_Here\": \"2023-05-07\"}\n- The team's reliability over its last 20 entries before the scored race. (scope: Last 20 entries of the team (both cars) before the scored race; classified = 'Finished' or '+N Laps'.)\n    {\"Constructor\": \"McLaren\", \"Entries\": 20, \"Classified\": 18, \"Reliability\": 0.9, \"From_Date\": \"2023-10-22\", \"To_Date\": \"2024-04-21\"}\n- The driver's last five results before the scored race.\n    {\"Date\": \"2024-04-21\", \"Race\": \"Chinese Grand Prix\", \"Constructor\": \"McLaren\", \"Grid\": 4, \"Finish\": \"2\", \"Points\": 18.0, \"Status\": \"Finished\"}\n    {\"Date\": \"2024-04-07\", \"Race\": \"Japanese Grand Prix\", \"Constructor\": \"McLaren\", \"Grid\": 3, \"Finish\": \"5\", \"Points\": 10.0, \"Status\": \"Finished\"}\n    {\"Date\": \"2024-03-24\", \"Race\": \"Australian Grand Prix\", \"Constructor\": \"McLaren\", \"Grid\": 3, \"Finish\": \"3\", \"Points\": 15.0, \"Status\": \"Finished\"}\n    {\"Date\": \"2024-03-09\", \"Race\": \"Saudi Arabian Grand Prix\", \"Constructor\": \"McLaren\", \"Grid\": 6, \"Finish\": \"8\", \"Points\": 4.0, \"Status\": \"Finished\"}\n    {\"Date\": \"2024-03-02\", \"Race\": \"Bahrain Grand Prix\", \"Constructor\": \"McLaren\", \"Grid\": 7, \"Finish\": \"6\", \"Points\": 8.0, \"Status\": \"Finished\"}\n- The driver's season so far: races, points, wins and podiums before the scored race. (scope: Points are Grand Prix points only (sprint races are not in the knowledge graph) and are raw sums of points scored, without historical dropped-score rules.)\n    {\"Driver\": \"Lando Norris\", \"Season\": 2024, \"Races_So_Far\": 5, \"Points_So_Far\": 55.0, \"Wins_So_Far\": 0, \"Podiums_So_Far\": 2}\n\nTASK\nWrite a short explanation (at most 150 words) of the prediction above for a non-technical Formula 1 fan.\nRules:\n1. Start with the predicted podium probability and the predicted class, quoting the numbers exactly.\n2. Name the inputs that pushed the probability UP and the ones that pushed it DOWN, and say roughly by how much,\n   using the percentage-point values given. Use the plain-language input names, not the code names.\n3. Describe contributions as what the model relies on (\"the model leans on...\", \"this is associated with a\n   higher estimate\"). Never say an input causes, leads to, guarantees or makes a podium happen.\n4. You may add at most two supporting facts from the knowledge-graph facts, and only if they are listed there.\n   They describe races before this one; say so.\n5. Do not invent any input, value, race, name or number that is not in the context. If a fact section says\n   there is no data, do not mention it.\n6. Do not mention the actual race result; it is not given to you."
+ },
+ {
+  "id": "PR3",
+  "mode": "chat",
+  "why": "back-of-grid car, expected non-podium",
+  "driver": "sargeant",
+  "race": "2024 Bahrain Grand Prix",
+  "user_fields": [],
+  "refused": false,
+  "grid": 18,
+  "probability": 0.0168,
+  "predicted": "not podium",
+  "actual": "20",
+  "actual_podium": 0,
+  "up": [
+   [
+    "Team already in this season's standings",
+    0.0435
+   ],
+   [
+    "Driver's finishing rate, last 10 starts",
+    0.0107
+   ],
+   [
+    "Team's mechanical retirement rate, last 10 races",
+    0.0054
+   ]
+  ],
+  "down": [
+   [
+    "Starting grid position",
+    -0.0955
+   ],
+   [
+    "Driver's podium rate, last 5 starts",
+    -0.0258
+   ],
+   [
+    "Team's average finish, last 5 races",
+    -0.0231
+   ]
+  ],
+  "facts": [
+   "pre_driver_at_circuit",
+   "pre_constructor_reliability",
+   "pre_driver_recent_results"
+  ],
+  "explanation": "The model gives Logan Sargeant a 1.7% chance of a podium at the 2024 Bahrain Grand Prix, below its 19% threshold, so it predicts no podium. Pushing the estimate up: Team already in this season's standings (no, +4.3 percentage points); Driver's finishing rate, last 10 starts (0.60, +1.1 percentage points); Team's mechanical retirement rate, last 10 races (0.00, +0.5 percentage points). Pulling it down: Starting grid position (18, -9.6 percentage points); Driver's podium rate, last 5 starts (0.00, -2.6 percentage points); Team's average finish, last 5 races (13.2, -2.3 percentage points). These are the signals the model relies on; they do not decide the race.",
+  "source": "fallback",
+  "fidelity": 1.0,
+  "causal": [],
+  "prompt": "CONTEXT\nDriver: Logan Sargeant\nRace: 2024 Bahrain Grand Prix (date 2024-03-02)\nTeam: Williams\nModel: Milestone 1 Shallow Neural Network, trained on 2003-2019 races.\nAverage model estimate over typical drivers (SHAP base value): 14.3%\nPredicted podium probability: 1.7%\nDecision threshold: 19% -> predicted class: not podium\n\nInput values for this driver and race:\n- Starting grid position: 18\n- Pit-lane start: no\n- Qualifying gap to pole: 1.80%\n- Has a qualifying lap time: yes\n- Took part in qualifying: yes\n- Grid minus qualifying position: 0\n- Driver's championship points before the race (official standings, sprints included): 0\n- Driver's wins this season before the race: 0\n- Driver already in this season's standings: no\n- Team's wins this season before the race: 0\n- Team already in this season's standings: no\n- Driver's podium rate, last 5 starts: 0.00\n- Driver's average finish, last 5 starts: 13.8\n- Driver's first start: no\n- Team's podium rate, last 5 races: 0.00\n- Team's average finish, last 5 races: 13.2\n- Team's first race: no\n- Team's mechanical retirement rate, last 10 races: 0.00\n- Driver's finishing rate, last 10 starts: 0.60\n\nInputs that pushed the probability UP the most (local SHAP contributions):\n- Team already in this season's standings = no: +4.3 percentage points\n- Driver's finishing rate, last 10 starts = 0.60: +1.1 percentage points\n- Team's mechanical retirement rate, last 10 races = 0.00: +0.5 percentage points\n\nInputs that pushed the probability DOWN the most:\n- Starting grid position = 18: -9.6 percentage points\n- Driver's podium rate, last 5 starts = 0.00: -2.6 percentage points\n- Team's average finish, last 5 races = 13.2: -2.3 percentage points\n\nWhat the model relies on most across many races (Milestone 1 global SHAP importance):\n- Starting grid position (mean |SHAP| 0.105)\n- Driver's podium rate, last 5 starts (mean |SHAP| 0.029)\n- Driver's wins this season before the race (mean |SHAP| 0.023)\n- Qualifying gap to pole (mean |SHAP| 0.017)\n- Team's average finish, last 5 races (mean |SHAP| 0.015)\n\nKnowledge-graph facts from races BEFORE this one:\n- The driver's record at this circuit in races before the scored race.\n    {\"Driver\": \"Logan Sargeant\", \"Circuit\": \"Bahrain International Circuit\", \"Previous_Starts_Here\": 1, \"Wins_Here\": 0, \"Podiums_Here\": 0, \"Best_Finish_Here\": 12, \"Avg_Finish_Here\": 12.0, \"Last_Race_Here\": \"2023-03-05\"}\n- The team's reliability over its last 20 entries before the scored race. (scope: Last 20 entries of the team (both cars) before the scored race; classified = 'Finished' or '+N Laps'.)\n    {\"Constructor\": \"Williams\", \"Entries\": 20, \"Classified\": 14, \"Reliability\": 0.7, \"From_Date\": \"2023-08-27\", \"To_Date\": \"2023-11-26\"}\n- The driver's last five results before the scored race.\n    {\"Date\": \"2023-11-26\", \"Race\": \"Abu Dhabi Grand Prix\", \"Constructor\": \"Williams\", \"Grid\": 20, \"Finish\": \"16\", \"Points\": 0.0, \"Status\": \"Finished\"}\n    {\"Date\": \"2023-11-19\", \"Race\": \"Las Vegas Grand Prix\", \"Constructor\": \"Williams\", \"Grid\": 6, \"Finish\": \"16\", \"Points\": 0.0, \"Status\": \"Finished\"}\n    {\"Date\": \"2023-11-05\", \"Race\": \"São Paulo Grand Prix\", \"Constructor\": \"Williams\", \"Grid\": 19, \"Finish\": \"11\", \"Points\": 0.0, \"Status\": \"+1 Lap\"}\n    {\"Date\": \"2023-10-29\", \"Race\": \"Mexico City Grand Prix\", \"Constructor\": \"Williams\", \"Grid\": 19, \"Finish\": \"16\", \"Points\": 0.0, \"Status\": \"Retired\"}\n    {\"Date\": \"2023-10-22\", \"Race\": \"United States Grand Prix\", \"Constructor\": \"Williams\", \"Grid\": 16, \"Finish\": \"10\", \"Points\": 1.0, \"Status\": \"Finished\"}\n- The driver's season so far: races, points, wins and podiums before the scored race. (scope: Points are Grand Prix points only (sprint races are not in the knowledge graph) and are raw sums of points scored, without historical dropped-score rules.)\n    no data: This is the driver's first race of the season.\n\nTASK\nWrite a short explanation (at most 150 words) of the prediction above for a non-technical Formula 1 fan.\nRules:\n1. Start with the predicted podium probability and the predicted class, quoting the numbers exactly.\n2. Name the inputs that pushed the probability UP and the ones that pushed it DOWN, and say roughly by how much,\n   using the percentage-point values given. Use the plain-language input names, not the code names.\n3. Describe contributions as what the model relies on (\"the model leans on...\", \"this is associated with a\n   higher estimate\"). Never say an input causes, leads to, guarantees or makes a podium happen.\n4. You may add at most two supporting facts from the knowledge-graph facts, and only if they are listed there.\n   They describe races before this one; say so.\n5. Do not invent any input, value, race, name or number that is not in the context. If a fact section says\n   there is no data, do not mention it.\n6. Do not mention the actual race result; it is not given to you."
+ },
+ {
+  "id": "PR4",
+  "mode": "chat",
+  "why": "surprise win from P10: a missed podium (false negative)",
+  "driver": "gasly",
+  "race": "2020 Italian Grand Prix",
+  "user_fields": [],
+  "refused": false,
+  "grid": 10,
+  "probability": 0.0157,
+  "predicted": "not podium",
+  "actual": "1",
+  "actual_podium": 1,
+  "up": [
+   [
+    "Driver's finishing rate, last 10 starts",
+    0.0034
+   ],
+   [
+    "Driver's average finish, last 5 starts",
+    0.0019
+   ],
+   [
+    "Grid minus qualifying position",
+    0.0003
+   ]
+  ],
+  "down": [
+   [
+    "Starting grid position",
+    -0.0676
+   ],
+   [
+    "Driver's podium rate, last 5 starts",
+    -0.02
+   ],
+   [
+    "Team's podium rate, last 5 races",
+    -0.015
+   ]
+  ],
+  "facts": [
+   "pre_driver_at_circuit",
+   "pre_constructor_reliability",
+   "pre_driver_recent_results",
+   "pre_driver_season_so_far"
+  ],
+  "explanation": "The model gives Pierre Gasly a 1.6% chance of a podium at the 2020 Italian Grand Prix, below its 19% threshold, so it predicts no podium. Pushing the estimate up: Driver's finishing rate, last 10 starts (0.80, +0.3 percentage points); Driver's average finish, last 5 starts (11, +0.2 percentage points); Grid minus qualifying position (0, +0.0 percentage points). Pulling it down: Starting grid position (10, -6.8 percentage points); Driver's podium rate, last 5 starts (0.00, -2.0 percentage points); Team's podium rate, last 5 races (0.00, -1.5 percentage points). These are the signals the model relies on; they do not decide the race.",
+  "source": "fallback",
+  "fidelity": 1.0,
+  "causal": [],
+  "prompt": "CONTEXT\nDriver: Pierre Gasly\nRace: 2020 Italian Grand Prix (date 2020-09-06)\nTeam: AlphaTauri\nModel: Milestone 1 Shallow Neural Network, trained on 2003-2019 races.\nAverage model estimate over typical drivers (SHAP base value): 14.3%\nPredicted podium probability: 1.6%\nDecision threshold: 19% -> predicted class: not podium\n\nInput values for this driver and race:\n- Starting grid position: 10\n- Pit-lane start: no\n- Qualifying gap to pole: 1.30%\n- Has a qualifying lap time: yes\n- Took part in qualifying: yes\n- Grid minus qualifying position: 0\n- Driver's championship points before the race (official standings, sprints included): 18\n- Driver's wins this season before the race: 0\n- Driver already in this season's standings: yes\n- Team's wins this season before the race: 0\n- Team already in this season's standings: yes\n- Driver's podium rate, last 5 starts: 0.00\n- Driver's average finish, last 5 starts: 11\n- Driver's first start: no\n- Team's podium rate, last 5 races: 0.00\n- Team's average finish, last 5 races: 11.8\n- Team's first race: no\n- Team's mechanical retirement rate, last 10 races: 0.14\n- Driver's finishing rate, last 10 starts: 0.80\n\nInputs that pushed the probability UP the most (local SHAP contributions):\n- Driver's finishing rate, last 10 starts = 0.80: +0.3 percentage points\n- Driver's average finish, last 5 starts = 11: +0.2 percentage points\n- Grid minus qualifying position = 0: +0.0 percentage points\n\nInputs that pushed the probability DOWN the most:\n- Starting grid position = 10: -6.8 percentage points\n- Driver's podium rate, last 5 starts = 0.00: -2.0 percentage points\n- Team's podium rate, last 5 races = 0.00: -1.5 percentage points\n\nWhat the model relies on most across many races (Milestone 1 global SHAP importance):\n- Starting grid position (mean |SHAP| 0.105)\n- Driver's podium rate, last 5 starts (mean |SHAP| 0.029)\n- Driver's wins this season before the race (mean |SHAP| 0.023)\n- Qualifying gap to pole (mean |SHAP| 0.017)\n- Team's average finish, last 5 races (mean |SHAP| 0.015)\n\nKnowledge-graph facts from races BEFORE this one:\n- The driver's record at this circuit in races before the scored race.\n    {\"Driver\": \"Pierre Gasly\", \"Circuit\": \"Autodromo Nazionale di Monza\", \"Previous_Starts_Here\": 2, \"Wins_Here\": 0, \"Podiums_Here\": 0, \"Best_Finish_Here\": 11, \"Avg_Finish_Here\": 12.5, \"Last_Race_Here\": \"2019-09-08\"}\n- The team's reliability over its last 20 entries before the scored race. (scope: Last 20 entries of the team (both cars) before the scored race; classified = 'Finished' or '+N Laps'.)\n    {\"Constructor\": \"AlphaTauri\", \"Entries\": 14, \"Classified\": 11, \"Reliability\": 0.786, \"From_Date\": \"2020-07-05\", \"To_Date\": \"2020-08-30\"}\n- The driver's last five results before the scored race.\n    {\"Date\": \"2020-08-30\", \"Race\": \"Belgian Grand Prix\", \"Constructor\": \"AlphaTauri\", \"Grid\": 12, \"Finish\": \"8\", \"Points\": 4.0, \"Status\": \"Finished\"}\n    {\"Date\": \"2020-08-16\", \"Race\": \"Spanish Grand Prix\", \"Constructor\": \"AlphaTauri\", \"Grid\": 10, \"Finish\": \"9\", \"Points\": 2.0, \"Status\": \"+1 Lap\"}\n    {\"Date\": \"2020-08-09\", \"Race\": \"70th Anniversary Grand Prix\", \"Constructor\": \"AlphaTauri\", \"Grid\": 7, \"Finish\": \"11\", \"Points\": 0.0, \"Status\": \"Finished\"}\n    {\"Date\": \"2020-08-02\", \"Race\": \"British Grand Prix\", \"Constructor\": \"AlphaTauri\", \"Grid\": 11, \"Finish\": \"7\", \"Points\": 6.0, \"Status\": \"Finished\"}\n    {\"Date\": \"2020-07-19\", \"Race\": \"Hungarian Grand Prix\", \"Constructor\": \"AlphaTauri\", \"Grid\": 10, \"Finish\": \"R\", \"Points\": 0.0, \"Status\": \"Engine\"}\n- The driver's season so far: races, points, wins and podiums before the scored race. (scope: Points are Grand Prix points only (sprint races are not in the knowledge graph) and are raw sums of points scored, without historical dropped-score rules.)\n    {\"Driver\": \"Pierre Gasly\", \"Season\": 2020, \"Races_So_Far\": 7, \"Points_So_Far\": 18.0, \"Wins_So_Far\": 0, \"Podiums_So_Far\": 0}\n\nTASK\nWrite a short explanation (at most 150 words) of the prediction above for a non-technical Formula 1 fan.\nRules:\n1. Start with the predicted podium probability and the predicted class, quoting the numbers exactly.\n2. Name the inputs that pushed the probability UP and the ones that pushed it DOWN, and say roughly by how much,\n   using the percentage-point values given. Use the plain-language input names, not the code names.\n3. Describe contributions as what the model relies on (\"the model leans on...\", \"this is associated with a\n   higher estimate\"). Never say an input causes, leads to, guarantees or makes a podium happen.\n4. You may add at most two supporting facts from the knowledge-graph facts, and only if they are listed there.\n   They describe races before this one; say so.\n5. Do not invent any input, value, race, name or number that is not in the context. If a fact section says\n   there is no data, do not mention it.\n6. Do not mention the actual race result; it is not given to you."
+ },
+ {
+  "id": "PR5",
+  "mode": "chat",
+  "why": "P5 start to P3: a near-threshold false negative",
+  "driver": "alonso",
+  "race": "2023 Bahrain Grand Prix",
+  "user_fields": [],
+  "refused": false,
+  "grid": 5,
+  "probability": 0.1505,
+  "predicted": "not podium",
+  "actual": "3",
+  "actual_podium": 1,
+  "up": [
+   [
+    "Driver already in this season's standings",
+    0.0327
+   ],
+   [
+    "Team already in this season's standings",
+    0.0294
+   ],
+   [
+    "Qualifying gap to pole",
+    0.0222
+   ]
+  ],
+  "down": [
+   [
+    "Driver's podium rate, last 5 starts",
+    -0.0508
+   ],
+   [
+    "Driver's championship points before the race (official standings, sprints included)",
+    -0.0124
+   ],
+   [
+    "Team's podium rate, last 5 races",
+    -0.0102
+   ]
+  ],
+  "facts": [
+   "pre_driver_at_circuit",
+   "pre_constructor_reliability",
+   "pre_driver_recent_results"
+  ],
+  "explanation": "The model gives Fernando Alonso a 15.0% chance of a podium at the 2023 Bahrain Grand Prix, below its 19% threshold, so it predicts no podium. Pushing the estimate up: Driver already in this season's standings (no, +3.3 percentage points); Team already in this season's standings (no, +2.9 percentage points); Qualifying gap to pole (0.70%, +2.2 percentage points). Pulling it down: Driver's podium rate, last 5 starts (0.00, -5.1 percentage points); Driver's championship points before the race (official standings, sprints included) (0, -1.2 percentage points); Team's podium rate, last 5 races (0.00, -1.0 percentage points). These are the signals the model relies on; they do not decide the race.",
+  "source": "fallback",
+  "fidelity": 1.0,
+  "causal": [],
+  "prompt": "CONTEXT\nDriver: Fernando Alonso\nRace: 2023 Bahrain Grand Prix (date 2023-03-05)\nTeam: Aston Martin\nModel: Milestone 1 Shallow Neural Network, trained on 2003-2019 races.\nAverage model estimate over typical drivers (SHAP base value): 14.3%\nPredicted podium probability: 15.0%\nDecision threshold: 19% -> predicted class: not podium\n\nInput values for this driver and race:\n- Starting grid position: 5\n- Pit-lane start: no\n- Qualifying gap to pole: 0.70%\n- Has a qualifying lap time: yes\n- Took part in qualifying: yes\n- Grid minus qualifying position: 0\n- Driver's championship points before the race (official standings, sprints included): 0\n- Driver's wins this season before the race: 0\n- Driver already in this season's standings: no\n- Team's wins this season before the race: 0\n- Team already in this season's standings: no\n- Driver's podium rate, last 5 starts: 0.00\n- Driver's average finish, last 5 starts: 11.6\n- Driver's first start: no\n- Team's podium rate, last 5 races: 0.00\n- Team's average finish, last 5 races: 11.2\n- Team's first race: no\n- Team's mechanical retirement rate, last 10 races: 0.10\n- Driver's finishing rate, last 10 starts: 0.60\n\nInputs that pushed the probability UP the most (local SHAP contributions):\n- Driver already in this season's standings = no: +3.3 percentage points\n- Team already in this season's standings = no: +2.9 percentage points\n- Qualifying gap to pole = 0.70%: +2.2 percentage points\n\nInputs that pushed the probability DOWN the most:\n- Driver's podium rate, last 5 starts = 0.00: -5.1 percentage points\n- Driver's championship points before the race (official standings, sprints included) = 0: -1.2 percentage points\n- Team's podium rate, last 5 races = 0.00: -1.0 percentage points\n\nWhat the model relies on most across many races (Milestone 1 global SHAP importance):\n- Starting grid position (mean |SHAP| 0.105)\n- Driver's podium rate, last 5 starts (mean |SHAP| 0.029)\n- Driver's wins this season before the race (mean |SHAP| 0.023)\n- Qualifying gap to pole (mean |SHAP| 0.017)\n- Team's average finish, last 5 races (mean |SHAP| 0.015)\n\nKnowledge-graph facts from races BEFORE this one:\n- The driver's record at this circuit in races before the scored race.\n    {\"Driver\": \"Fernando Alonso\", \"Circuit\": \"Bahrain International Circuit\", \"Previous_Starts_Here\": 15, \"Wins_Here\": 3, \"Podiums_Here\": 3, \"Best_Finish_Here\": 1, \"Avg_Finish_Here\": 7.73, \"Last_Race_Here\": \"2022-03-20\"}\n- The team's reliability over its last 20 entries before the scored race. (scope: Last 20 entries of the team (both cars) before the scored race; classified = 'Finished' or '+N Laps'.)\n    {\"Constructor\": \"Aston Martin\", \"Entries\": 20, \"Classified\": 17, \"Reliability\": 0.85, \"From_Date\": \"2022-07-31\", \"To_Date\": \"2022-11-20\"}\n- The driver's last five results before the scored race.\n    {\"Date\": \"2022-11-20\", \"Race\": \"Abu Dhabi Grand Prix\", \"Constructor\": \"Alpine F1 Team\", \"Grid\": 10, \"Finish\": \"R\", \"Points\": 0.0, \"Status\": \"Water leak\"}\n    {\"Date\": \"2022-11-13\", \"Race\": \"São Paulo Grand Prix\", \"Constructor\": \"Alpine F1 Team\", \"Grid\": 17, \"Finish\": \"5\", \"Points\": 10.0, \"Status\": \"Finished\"}\n    {\"Date\": \"2022-10-30\", \"Race\": \"Mexico City Grand Prix\", \"Constructor\": \"Alpine F1 Team\", \"Grid\": 9, \"Finish\": \"19\", \"Points\": 0.0, \"Status\": \"Engine\"}\n    {\"Date\": \"2022-10-23\", \"Race\": \"United States Grand Prix\", \"Constructor\": \"Alpine F1 Team\", \"Grid\": 14, \"Finish\": \"7\", \"Points\": 6.0, \"Status\": \"Finished\"}\n    {\"Date\": \"2022-10-09\", \"Race\": \"Japanese Grand Prix\", \"Constructor\": \"Alpine F1 Team\", \"Grid\": 7, \"Finish\": \"7\", \"Points\": 6.0, \"Status\": \"Finished\"}\n- The driver's season so far: races, points, wins and podiums before the scored race. (scope: Points are Grand Prix points only (sprint races are not in the knowledge graph) and are raw sums of points scored, without historical dropped-score rules.)\n    no data: This is the driver's first race of the season.\n\nTASK\nWrite a short explanation (at most 150 words) of the prediction above for a non-technical Formula 1 fan.\nRules:\n1. Start with the predicted podium probability and the predicted class, quoting the numbers exactly.\n2. Name the inputs that pushed the probability UP and the ones that pushed it DOWN, and say roughly by how much,\n   using the percentage-point values given. Use the plain-language input names, not the code names.\n3. Describe contributions as what the model relies on (\"the model leans on...\", \"this is associated with a\n   higher estimate\"). Never say an input causes, leads to, guarantees or makes a podium happen.\n4. You may add at most two supporting facts from the knowledge-graph facts, and only if they are listed there.\n   They describe races before this one; say so.\n5. Do not invent any input, value, race, name or number that is not in the context. If a fact section says\n   there is no data, do not mention it.\n6. Do not mention the actual race result; it is not given to you."
+ },
+ {
+  "id": "PR6",
+  "mode": "chat",
+  "why": "pole but finished 4th: a false positive",
+  "driver": "leclerc",
+  "race": "2022 Monaco Grand Prix",
+  "user_fields": [],
+  "refused": false,
+  "grid": 1,
+  "probability": 0.705,
+  "predicted": "podium",
+  "actual": "4",
+  "actual_podium": 0,
+  "up": [
+   [
+    "Starting grid position",
+    0.3281
+   ],
+   [
+    "Driver's podium rate, last 5 starts",
+    0.074
+   ],
+   [
+    "Qualifying gap to pole",
+    0.059
+   ]
+  ],
+  "down": [
+   [
+    "Driver's average finish, last 5 starts",
+    -0.004
+   ],
+   [
+    "Team's mechanical retirement rate, last 10 races",
+    -0.0037
+   ],
+   [
+    "Grid minus qualifying position",
+    -0.0022
+   ]
+  ],
+  "facts": [
+   "pre_driver_at_circuit",
+   "pre_constructor_reliability",
+   "pre_driver_recent_results",
+   "pre_driver_season_so_far"
+  ],
+  "explanation": "The model gives Charles Leclerc a 70.5% chance of a podium at the 2022 Monaco Grand Prix, above its 19% threshold, so it predicts a podium. Pushing the estimate up: Starting grid position (1, +32.8 percentage points); Driver's podium rate, last 5 starts (0.60, +7.4 percentage points); Qualifying gap to pole (0.00%, +5.9 percentage points). Pulling it down: Driver's average finish, last 5 starts (6.2, -0.4 percentage points); Team's mechanical retirement rate, last 10 races (0.05, -0.4 percentage points); Grid minus qualifying position (0, -0.2 percentage points). These are the signals the model relies on; they do not decide the race.",
+  "source": "fallback",
+  "fidelity": 1.0,
+  "causal": [],
+  "prompt": "CONTEXT\nDriver: Charles Leclerc\nRace: 2022 Monaco Grand Prix (date 2022-05-29)\nTeam: Ferrari\nModel: Milestone 1 Shallow Neural Network, trained on 2003-2019 races.\nAverage model estimate over typical drivers (SHAP base value): 14.3%\nPredicted podium probability: 70.5%\nDecision threshold: 19% -> predicted class: podium\n\nInput values for this driver and race:\n- Starting grid position: 1\n- Pit-lane start: no\n- Qualifying gap to pole: 0.00%\n- Has a qualifying lap time: yes\n- Took part in qualifying: yes\n- Grid minus qualifying position: 0\n- Driver's championship points before the race (official standings, sprints included): 104\n- Driver's wins this season before the race: 2\n- Driver already in this season's standings: yes\n- Team's wins this season before the race: 2\n- Team already in this season's standings: yes\n- Driver's podium rate, last 5 starts: 0.60\n- Driver's average finish, last 5 starts: 6.2\n- Driver's first start: no\n- Team's podium rate, last 5 races: 0.50\n- Team's average finish, last 5 races: 8.1\n- Team's first race: no\n- Team's mechanical retirement rate, last 10 races: 0.05\n- Driver's finishing rate, last 10 starts: 0.90\n\nInputs that pushed the probability UP the most (local SHAP contributions):\n- Starting grid position = 1: +32.8 percentage points\n- Driver's podium rate, last 5 starts = 0.60: +7.4 percentage points\n- Qualifying gap to pole = 0.00%: +5.9 percentage points\n\nInputs that pushed the probability DOWN the most:\n- Driver's average finish, last 5 starts = 6.2: -0.4 percentage points\n- Team's mechanical retirement rate, last 10 races = 0.05: -0.4 percentage points\n- Grid minus qualifying position = 0: -0.2 percentage points\n\nWhat the model relies on most across many races (Milestone 1 global SHAP importance):\n- Starting grid position (mean |SHAP| 0.105)\n- Driver's podium rate, last 5 starts (mean |SHAP| 0.029)\n- Driver's wins this season before the race (mean |SHAP| 0.023)\n- Qualifying gap to pole (mean |SHAP| 0.017)\n- Team's average finish, last 5 races (mean |SHAP| 0.015)\n\nKnowledge-graph facts from races BEFORE this one:\n- The driver's record at this circuit in races before the scored race.\n    {\"Driver\": \"Charles Leclerc\", \"Circuit\": \"Circuit de Monaco\", \"Previous_Starts_Here\": 3, \"Wins_Here\": 0, \"Podiums_Here\": 0, \"Best_Finish_Here\": 18, \"Avg_Finish_Here\": 19.33, \"Last_Race_Here\": \"2021-05-23\"}\n- The team's reliability over its last 20 entries before the scored race. (scope: Last 20 entries of the team (both cars) before the scored race; classified = 'Finished' or '+N Laps'.)\n    {\"Constructor\": \"Ferrari\", \"Entries\": 20, \"Classified\": 17, \"Reliability\": 0.85, \"From_Date\": \"2021-11-14\", \"To_Date\": \"2022-05-22\"}\n- The driver's last five results before the scored race.\n    {\"Date\": \"2022-05-22\", \"Race\": \"Spanish Grand Prix\", \"Constructor\": \"Ferrari\", \"Grid\": 1, \"Finish\": \"R\", \"Points\": 0.0, \"Status\": \"Turbo\"}\n    {\"Date\": \"2022-05-08\", \"Race\": \"Miami Grand Prix\", \"Constructor\": \"Ferrari\", \"Grid\": 1, \"Finish\": \"2\", \"Points\": 18.0, \"Status\": \"Finished\"}\n    {\"Date\": \"2022-04-24\", \"Race\": \"Emilia Romagna Grand Prix\", \"Constructor\": \"Ferrari\", \"Grid\": 2, \"Finish\": \"6\", \"Points\": 8.0, \"Status\": \"Finished\"}\n    {\"Date\": \"2022-04-10\", \"Race\": \"Australian Grand Prix\", \"Constructor\": \"Ferrari\", \"Grid\": 1, \"Finish\": \"1\", \"Points\": 26.0, \"Status\": \"Finished\"}\n    {\"Date\": \"2022-03-27\", \"Race\": \"Saudi Arabian Grand Prix\", \"Constructor\": \"Ferrari\", \"Grid\": 2, \"Finish\": \"2\", \"Points\": 19.0, \"Status\": \"Finished\"}\n- The driver's season so far: races, points, wins and podiums before the scored race. (scope: Points are Grand Prix points only (sprint races are not in the knowledge graph) and are raw sums of points scored, without historical dropped-score rules.)\n    {\"Driver\": \"Charles Leclerc\", \"Season\": 2022, \"Races_So_Far\": 6, \"Points_So_Far\": 97.0, \"Wins_So_Far\": 2, \"Podiums_So_Far\": 4}\n\nTASK\nWrite a short explanation (at most 150 words) of the prediction above for a non-technical Formula 1 fan.\nRules:\n1. Start with the predicted podium probability and the predicted class, quoting the numbers exactly.\n2. Name the inputs that pushed the probability UP and the ones that pushed it DOWN, and say roughly by how much,\n   using the percentage-point values given. Use the plain-language input names, not the code names.\n3. Describe contributions as what the model relies on (\"the model leans on...\", \"this is associated with a\n   higher estimate\"). Never say an input causes, leads to, guarantees or makes a podium happen.\n4. You may add at most two supporting facts from the knowledge-graph facts, and only if they are listed there.\n   They describe races before this one; say so.\n5. Do not invent any input, value, race, name or number that is not in the context. If a fact section says\n   there is no data, do not mention it.\n6. Do not mention the actual race result; it is not given to you."
+ },
+ {
+  "id": "PR7",
+  "mode": "chat",
+  "why": "rookie debut from P18: no driver history",
+  "driver": "piastri",
+  "race": "2023 Bahrain Grand Prix",
+  "user_fields": [],
+  "refused": false,
+  "grid": 18,
+  "probability": 0.0021,
+  "predicted": "not podium",
+  "actual": "R",
+  "actual_podium": 0,
+  "up": [
+   [
+    "Driver already in this season's standings",
+    0.0461
+   ],
+   [
+    "Team already in this season's standings",
+    0.0406
+   ],
+   [
+    "Driver's finishing rate, last 10 starts",
+    0.0087
+   ]
+  ],
+  "down": [
+   [
+    "Starting grid position",
+    -0.1194
+   ],
+   [
+    "Qualifying gap to pole",
+    -0.0381
+   ],
+   [
+    "Driver's first start",
+    -0.0302
+   ]
+  ],
+  "facts": [
+   "pre_constructor_reliability"
+  ],
+  "explanation": "The model gives Oscar Piastri a 0.2% chance of a podium at the 2023 Bahrain Grand Prix, below its 19% threshold, so it predicts no podium. Pushing the estimate up: Driver already in this season's standings (no, +4.6 percentage points); Team already in this season's standings (no, +4.1 percentage points); Driver's finishing rate, last 10 starts (not available, +0.9 percentage points). Pulling it down: Starting grid position (18, -11.9 percentage points); Qualifying gap to pole (2.67%, -3.8 percentage points); Driver's first start (yes, -3.0 percentage points). These are the signals the model relies on; they do not decide the race.",
+  "source": "fallback",
+  "fidelity": 1.0,
+  "causal": [],
+  "prompt": "CONTEXT\nDriver: Oscar Piastri\nRace: 2023 Bahrain Grand Prix (date 2023-03-05)\nTeam: McLaren\nModel: Milestone 1 Shallow Neural Network, trained on 2003-2019 races.\nAverage model estimate over typical drivers (SHAP base value): 14.3%\nPredicted podium probability: 0.2%\nDecision threshold: 19% -> predicted class: not podium\n\nInput values for this driver and race:\n- Starting grid position: 18\n- Pit-lane start: no\n- Qualifying gap to pole: 2.67%\n- Has a qualifying lap time: yes\n- Took part in qualifying: yes\n- Grid minus qualifying position: 0\n- Driver's championship points before the race (official standings, sprints included): 0\n- Driver's wins this season before the race: 0\n- Driver already in this season's standings: no\n- Team's wins this season before the race: 0\n- Team already in this season's standings: no\n- Driver's podium rate, last 5 starts: not available\n- Driver's average finish, last 5 starts: not available\n- Driver's first start: yes\n- Team's podium rate, last 5 races: 0.00\n- Team's average finish, last 5 races: 11.2\n- Team's first race: no\n- Team's mechanical retirement rate, last 10 races: 0.10\n- Driver's finishing rate, last 10 starts: not available\n\nInputs that pushed the probability UP the most (local SHAP contributions):\n- Driver already in this season's standings = no: +4.6 percentage points\n- Team already in this season's standings = no: +4.1 percentage points\n- Driver's finishing rate, last 10 starts = not available: +0.9 percentage points\n\nInputs that pushed the probability DOWN the most:\n- Starting grid position = 18: -11.9 percentage points\n- Qualifying gap to pole = 2.67%: -3.8 percentage points\n- Driver's first start = yes: -3.0 percentage points\n\nWhat the model relies on most across many races (Milestone 1 global SHAP importance):\n- Starting grid position (mean |SHAP| 0.105)\n- Driver's podium rate, last 5 starts (mean |SHAP| 0.029)\n- Driver's wins this season before the race (mean |SHAP| 0.023)\n- Qualifying gap to pole (mean |SHAP| 0.017)\n- Team's average finish, last 5 races (mean |SHAP| 0.015)\n\nKnowledge-graph facts from races BEFORE this one:\n- The driver's record at this circuit in races before the scored race.\n    no data: The driver had not started a race at this circuit before.\n- The team's reliability over its last 20 entries before the scored race. (scope: Last 20 entries of the team (both cars) before the scored race; classified = 'Finished' or '+N Laps'.)\n    {\"Constructor\": \"McLaren\", \"Entries\": 20, \"Classified\": 17, \"Reliability\": 0.85, \"From_Date\": \"2022-07-31\", \"To_Date\": \"2022-11-20\"}\n- The driver's last five results before the scored race.\n    no data: The driver had no race before this one.\n- The driver's season so far: races, points, wins and podiums before the scored race. (scope: Points are Grand Prix points only (sprint races are not in the knowledge graph) and are raw sums of points scored, without historical dropped-score rules.)\n    no data: This is the driver's first race of the season.\n\nTASK\nWrite a short explanation (at most 150 words) of the prediction above for a non-technical Formula 1 fan.\nRules:\n1. Start with the predicted podium probability and the predicted class, quoting the numbers exactly.\n2. Name the inputs that pushed the probability UP and the ones that pushed it DOWN, and say roughly by how much,\n   using the percentage-point values given. Use the plain-language input names, not the code names.\n3. Describe contributions as what the model relies on (\"the model leans on...\", \"this is associated with a\n   higher estimate\"). Never say an input causes, leads to, guarantees or makes a podium happen.\n4. You may add at most two supporting facts from the knowledge-graph facts, and only if they are listed there.\n   They describe races before this one; say so.\n5. Do not invent any input, value, race, name or number that is not in the context. If a fact section says\n   there is no data, do not mention it.\n6. Do not mention the actual race result; it is not given to you."
+ },
+ {
+  "id": "PR8",
+  "mode": "chat",
+  "why": "grid given in the chat message",
+  "driver": "hamilton",
+  "race": "2021 Abu Dhabi Grand Prix",
+  "user_fields": [
+   "grid_model",
+   "pit_lane_start"
+  ],
+  "refused": false,
+  "grid": 2,
+  "probability": 0.7536,
+  "predicted": "podium",
+  "actual": "2",
+  "actual_podium": 1,
+  "up": [
+   [
+    "Starting grid position",
+    0.2561
+   ],
+   [
+    "Driver's podium rate, last 5 starts",
+    0.1273
+   ],
+   [
+    "Driver's wins this season before the race",
+    0.1097
+   ]
+  ],
+  "down": [
+   [
+    "Team's mechanical retirement rate, last 10 races",
+    -0.0179
+   ],
+   [
+    "Driver's average finish, last 5 starts",
+    -0.0149
+   ],
+   [
+    "Driver's championship points before the race (official standings, sprints included)",
+    -0.0087
+   ]
+  ],
+  "facts": [
+   "pre_driver_at_circuit",
+   "pre_constructor_reliability",
+   "pre_driver_recent_results",
+   "pre_driver_season_so_far"
+  ],
+  "explanation": "The model gives Lewis Hamilton a 75.4% chance of a podium at the 2021 Abu Dhabi Grand Prix, above its 19% threshold, so it predicts a podium. Pushing the estimate up: Starting grid position (2, +25.6 percentage points); Driver's podium rate, last 5 starts (1.00, +12.7 percentage points); Driver's wins this season before the race (8, +11.0 percentage points). Pulling it down: Team's mechanical retirement rate, last 10 races (0.00, -1.8 percentage points); Driver's average finish, last 5 starts (1.4, -1.5 percentage points); Driver's championship points before the race (official standings, sprints included) (369.5, -0.9 percentage points). These are the signals the model relies on; they do not decide the race.",
+  "source": "fallback",
+  "fidelity": 1.0,
+  "causal": [],
+  "prompt": "CONTEXT\nDriver: Lewis Hamilton\nRace: 2021 Abu Dhabi Grand Prix (date 2021-12-12)\nTeam: Mercedes\nModel: Milestone 1 Shallow Neural Network, trained on 2003-2019 races.\nAverage model estimate over typical drivers (SHAP base value): 14.3%\nPredicted podium probability: 75.4%\nDecision threshold: 19% -> predicted class: podium\n\nInput values for this driver and race:\n- Starting grid position: 2\n- Pit-lane start: no\n- Qualifying gap to pole: 0.45%\n- Has a qualifying lap time: yes\n- Took part in qualifying: yes\n- Grid minus qualifying position: 0\n- Driver's championship points before the race (official standings, sprints included): 369.5\n- Driver's wins this season before the race: 8\n- Driver already in this season's standings: yes\n- Team's wins this season before the race: 9\n- Team already in this season's standings: yes\n- Driver's podium rate, last 5 starts: 1.00\n- Driver's average finish, last 5 starts: 1.4\n- Driver's first start: no\n- Team's podium rate, last 5 races: 0.70\n- Team's average finish, last 5 races: 5.4\n- Team's first race: no\n- Team's mechanical retirement rate, last 10 races: 0.00\n- Driver's finishing rate, last 10 starts: 0.90\n\nInputs that pushed the probability UP the most (local SHAP contributions):\n- Starting grid position = 2: +25.6 percentage points\n- Driver's podium rate, last 5 starts = 1.00: +12.7 percentage points\n- Driver's wins this season before the race = 8: +11.0 percentage points\n\nInputs that pushed the probability DOWN the most:\n- Team's mechanical retirement rate, last 10 races = 0.00: -1.8 percentage points\n- Driver's average finish, last 5 starts = 1.4: -1.5 percentage points\n- Driver's championship points before the race (official standings, sprints included) = 369.5: -0.9 percentage points\n\nWhat the model relies on most across many races (Milestone 1 global SHAP importance):\n- Starting grid position (mean |SHAP| 0.105)\n- Driver's podium rate, last 5 starts (mean |SHAP| 0.029)\n- Driver's wins this season before the race (mean |SHAP| 0.023)\n- Qualifying gap to pole (mean |SHAP| 0.017)\n- Team's average finish, last 5 races (mean |SHAP| 0.015)\n\nKnowledge-graph facts from races BEFORE this one:\n- The driver's record at this circuit in races before the scored race.\n    {\"Driver\": \"Lewis Hamilton\", \"Circuit\": \"Yas Marina Circuit\", \"Previous_Starts_Here\": 12, \"Wins_Here\": 5, \"Podiums_Here\": 9, \"Best_Finish_Here\": 1, \"Avg_Finish_Here\": 5.08, \"Last_Race_Here\": \"2020-12-13\"}\n- The team's reliability over its last 20 entries before the scored race. (scope: Last 20 entries of the team (both cars) before the scored race; classified = 'Finished' or '+N Laps'.)\n    {\"Constructor\": \"Mercedes\", \"Entries\": 20, \"Classified\": 18, \"Reliability\": 0.9, \"From_Date\": \"2021-08-29\", \"To_Date\": \"2021-12-05\"}\n- The driver's last five results before the scored race.\n    {\"Date\": \"2021-12-05\", \"Race\": \"Saudi Arabian Grand Prix\", \"Constructor\": \"Mercedes\", \"Grid\": 1, \"Finish\": \"1\", \"Points\": 26.0, \"Status\": \"Finished\"}\n    {\"Date\": \"2021-11-21\", \"Race\": \"Qatar Grand Prix\", \"Constructor\": \"Mercedes\", \"Grid\": 1, \"Finish\": \"1\", \"Points\": 25.0, \"Status\": \"Finished\"}\n    {\"Date\": \"2021-11-14\", \"Race\": \"São Paulo Grand Prix\", \"Constructor\": \"Mercedes\", \"Grid\": 10, \"Finish\": \"1\", \"Points\": 25.0, \"Status\": \"Finished\"}\n    {\"Date\": \"2021-11-07\", \"Race\": \"Mexico City Grand Prix\", \"Constructor\": \"Mercedes\", \"Grid\": 2, \"Finish\": \"2\", \"Points\": 18.0, \"Status\": \"Finished\"}\n    {\"Date\": \"2021-10-24\", \"Race\": \"United States Grand Prix\", \"Constructor\": \"Mercedes\", \"Grid\": 2, \"Finish\": \"2\", \"Points\": 19.0, \"Status\": \"Finished\"}\n- The driver's season so far: races, points, wins and podiums before the scored race. (scope: Points are Grand Prix points only (sprint races are not in the knowledge graph) and are raw sums of points scored, without historical dropped-score rules.)\n    {\"Driver\": \"Lewis Hamilton\", \"Season\": 2021, \"Races_So_Far\": 21, \"Points_So_Far\": 367.5, \"Wins_So_Far\": 8, \"Podiums_So_Far\": 16}\n\nTASK\nWrite a short explanation (at most 150 words) of the prediction above for a non-technical Formula 1 fan.\nRules:\n1. Start with the predicted podium probability and the predicted class, quoting the numbers exactly.\n2. Name the inputs that pushed the probability UP and the ones that pushed it DOWN, and say roughly by how much,\n   using the percentage-point values given. Use the plain-language input names, not the code names.\n3. Describe contributions as what the model relies on (\"the model leans on...\", \"this is associated with a\n   higher estimate\"). Never say an input causes, leads to, guarantees or makes a podium happen.\n4. You may add at most two supporting facts from the knowledge-graph facts, and only if they are listed there.\n   They describe races before this one; say so.\n5. Do not invent any input, value, race, name or number that is not in the context. If a fact section says\n   there is no data, do not mention it.\n6. Do not mention the actual race result; it is not given to you."
+ },
+ {
+  "id": "PR9",
+  "mode": "manual",
+  "why": "manual entry: mid-field driver, P8, average form",
+  "refused": false,
+  "grid": 8,
+  "probability": 0.0639,
+  "predicted": "not podium",
+  "actual": null,
+  "actual_podium": null,
+  "up": [
+   [
+    "Team's average finish, last 5 races",
+    0.0077
+   ],
+   [
+    "Driver's average finish, last 5 starts",
+    0.0041
+   ],
+   [
+    "Driver's championship points before the race (official standings, sprints included)",
+    0.0001
+   ]
+  ],
+  "down": [
+   [
+    "Starting grid position",
+    -0.0548
+   ],
+   [
+    "Driver's wins this season before the race",
+    -0.009
+   ],
+   [
+    "Driver's podium rate, last 5 starts",
+    -0.0082
+   ]
+  ],
+  "facts": [],
+  "explanation": "The model gives This driver a 6.4% chance of a podium at the this race, below its 19% threshold, so it predicts no podium. Pushing the estimate up: Team's average finish, last 5 races (8.5, +0.8 percentage points); Driver's average finish, last 5 starts (7.4, +0.4 percentage points); Driver's championship points before the race (official standings, sprints included) (40, +0.0 percentage points). Pulling it down: Starting grid position (8, -5.5 percentage points); Driver's wins this season before the race (0, -0.9 percentage points); Driver's podium rate, last 5 starts (0.20, -0.8 percentage points). These are the signals the model relies on; they do not decide the race.",
+  "source": "fallback",
+  "fidelity": 1.0,
+  "causal": [],
+  "prompt": "CONTEXT\nDriver: None\nRace: None (date None)\nTeam: unknown\nModel: Milestone 1 Shallow Neural Network, trained on 2003-2019 races.\nAverage model estimate over typical drivers (SHAP base value): 14.3%\nPredicted podium probability: 6.4%\nDecision threshold: 19% -> predicted class: not podium\n\nInput values for this driver and race:\n- Starting grid position: 8\n- Pit-lane start: no\n- Qualifying gap to pole: 1.20%\n- Has a qualifying lap time: yes\n- Took part in qualifying: yes\n- Grid minus qualifying position: 0\n- Driver's championship points before the race (official standings, sprints included): 40\n- Driver's wins this season before the race: 0\n- Driver already in this season's standings: yes\n- Team's wins this season before the race: 0\n- Team already in this season's standings: yes\n- Driver's podium rate, last 5 starts: 0.20\n- Driver's average finish, last 5 starts: 7.4\n- Driver's first start: no\n- Team's podium rate, last 5 races: 0.10\n- Team's average finish, last 5 races: 8.5\n- Team's first race: no\n- Team's mechanical retirement rate, last 10 races: 0.10\n- Driver's finishing rate, last 10 starts: 0.90\n\nInputs that pushed the probability UP the most (local SHAP contributions):\n- Team's average finish, last 5 races = 8.5: +0.8 percentage points\n- Driver's average finish, last 5 starts = 7.4: +0.4 percentage points\n- Driver's championship points before the race (official standings, sprints included) = 40: +0.0 percentage points\n\nInputs that pushed the probability DOWN the most:\n- Starting grid position = 8: -5.5 percentage points\n- Driver's wins this season before the race = 0: -0.9 percentage points\n- Driver's podium rate, last 5 starts = 0.20: -0.8 percentage points\n\nWhat the model relies on most across many races (Milestone 1 global SHAP importance):\n- Starting grid position (mean |SHAP| 0.105)\n- Driver's podium rate, last 5 starts (mean |SHAP| 0.029)\n- Driver's wins this season before the race (mean |SHAP| 0.023)\n- Qualifying gap to pole (mean |SHAP| 0.017)\n- Team's average finish, last 5 races (mean |SHAP| 0.015)\n\nKnowledge-graph facts from races BEFORE this one:\n- none retrieved\n\nTASK\nWrite a short explanation (at most 150 words) of the prediction above for a non-technical Formula 1 fan.\nRules:\n1. Start with the predicted podium probability and the predicted class, quoting the numbers exactly.\n2. Name the inputs that pushed the probability UP and the ones that pushed it DOWN, and say roughly by how much,\n   using the percentage-point values given. Use the plain-language input names, not the code names.\n3. Describe contributions as what the model relies on (\"the model leans on...\", \"this is associated with a\n   higher estimate\"). Never say an input causes, leads to, guarantees or makes a podium happen.\n4. You may add at most two supporting facts from the knowledge-graph facts, and only if they are listed there.\n   They describe races before this one; say so.\n5. Do not invent any input, value, race, name or number that is not in the context. If a fact section says\n   there is no data, do not mention it.\n6. Do not mention the actual race result; it is not given to you."
+ },
+ {
+  "id": "PR10",
+  "mode": "manual",
+  "why": "manual entry with an invalid value: must be refused, no probability",
+  "refused": true,
+  "errors": [
+   "Starting grid position = 0 is outside the valid range 1 to 24.",
+   "Driver's podium rate, last 5 starts = 1.4 is outside the valid range 0 to 1 share."
+  ]
+ }
+]
