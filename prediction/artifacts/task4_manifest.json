@@ -1,0 +1,38 @@
+{
+  "selected_features": [
+    "grid_model",
+    "pit_lane_start",
+    "q_gap_pct",
+    "has_q_time",
+    "has_quali",
+    "grid_vs_quali_delta",
+    "drv_pts_before",
+    "drv_wins_before",
+    "has_prev_driver_standing",
+    "con_wins_before",
+    "has_prev_constructor_standing",
+    "drv_podium_rate_last5",
+    "drv_avg_finish_last5",
+    "drv_no_history",
+    "con_podium_rate_last5",
+    "con_avg_finish_last5",
+    "con_no_history",
+    "con_mech_dnf_rate_last10",
+    "drv_finish_rate_last10"
+  ],
+  "model_configurations": {
+    "Logistic Regression": "median imputation + scaling + L2 Logistic Regression, C=5",
+    "Random Forest": "{\"class_weight\": null, \"label\": \"RF smaller leaves\", \"max_depth\": 8, \"min_samples_leaf\": 2, \"n_estimators\": 300}",
+    "Shallow Neural Network": "{\"dropout\": 0.15, \"hidden_units\": [32, 16], \"l2_strength\": 0.0001, \"label\": \"NN base\", \"learning_rate\": 0.001}"
+  },
+  "selected_thresholds": {
+    "Logistic Regression": 0.39,
+    "Random Forest": 0.28,
+    "Shallow Neural Network": 0.19
+  },
+  "validation_selected_model": "Shallow Neural Network",
+  "selection_policy": "highest validation PR-AUC; F1 breaks an exact tie; test never changes the choice",
+  "primary_metric": "PR-AUC (average precision)",
+  "secondary_metric": "F1",
+  "random_seed": 42
+}

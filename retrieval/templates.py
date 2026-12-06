@@ -620,12 +620,28 @@ RETURN d.forename + ' ' + d.surname AS Driver, s.year AS Season,
        hops=2, entities=("driver", "season", "before_date")),
 ]
 
+# The real outcome of the scored race. Shown next to the prediction only; it is post-race
+# information, so it is never passed to the explanation prompt.
+ACTUAL_RESULT = _t(
+    name="actual_result", intent="podium_prediction", metric="actual_result",
+    description="The driver's actual finish in the scored race (display only, never in the prompt).",
+    cypher="""
+MATCH (d:Driver {driverId: $driverId})<-[:BY_DRIVER]-(r:Result)-[:FOR_RACE]->(ra:Race {raceId: $raceId})
+MATCH (r)-[:HAS_STATUS]->(st:Status), (r)-[:FOR_CONSTRUCTOR]->(c:Constructor)
+RETURN d.forename + ' ' + d.surname AS Driver, ra.year AS Season, ra.name AS Race,
+       c.constructor_name AS Constructor, r.grid AS Grid, r.positionText AS Finish,
+       r.positionOrder AS Position_Order, st.status AS Status
+ORDER BY r.positionOrder
+LIMIT 1""",
+    empty_message="The knowledge graph has no result for this driver in this race.",
+    hops=1, entities=("driver", "race"))
+
 # ---- registry -------------------------------------------------------------------------
 QA_TEMPLATES = (DRIVER_PERFORMANCE + CONSTRUCTOR_PERFORMANCE + HEAD_TO_HEAD + RACE_FACTS
                 + QUALIFYING_GRID + PIT_STOPS + SEASON_HISTORY + DRIVER_PROFILE)
 TEMPLATES = {t.key: t for t in QA_TEMPLATES}
 FACT_TEMPLATES = {t.metric: t for t in PREDICTION_FACTS}
-BY_NAME = {t.name: t for t in QA_TEMPLATES + PREDICTION_FACTS}
+BY_NAME = {t.name: t for t in QA_TEMPLATES + PREDICTION_FACTS + [ACTUAL_RESULT]}
 
 
 def get_template(intent, metric):

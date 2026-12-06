@@ -1,0 +1,20 @@
+Feature,Mean absolute SHAP value
+grid_model,0.10512032742418702
+drv_podium_rate_last5,0.028997646234475885
+drv_wins_before,0.02257231714122886
+q_gap_pct,0.016841972726953737
+con_avg_finish_last5,0.015421617384046661
+con_podium_rate_last5,0.010653967717101087
+con_wins_before,0.010117236672969371
+drv_avg_finish_last5,0.008299460330270398
+drv_pts_before,0.0057454407765625245
+con_mech_dnf_rate_last10,0.005128182395030877
+drv_finish_rate_last10,0.004175680058874487
+grid_vs_quali_delta,0.0025049363383926565
+has_prev_constructor_standing,0.002329280286099811
+has_prev_driver_standing,0.0017980913272913552
+has_q_time,0.0013523060093333014
+drv_no_history,0.0002406196417254477
+pit_lane_start,0.0
+has_quali,0.0
+con_no_history,0.0

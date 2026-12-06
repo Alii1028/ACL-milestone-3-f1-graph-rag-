@@ -1,0 +1,37 @@
+{
+  "selected_model": "Shallow Neural Network",
+  "threshold": 0.19,
+  "all_thresholds": {
+    "Logistic Regression": 0.39,
+    "Random Forest": 0.28,
+    "Shallow Neural Network": 0.19
+  },
+  "features": [
+    "grid_model",
+    "pit_lane_start",
+    "q_gap_pct",
+    "has_q_time",
+    "has_quali",
+    "grid_vs_quali_delta",
+    "drv_pts_before",
+    "drv_wins_before",
+    "has_prev_driver_standing",
+    "con_wins_before",
+    "has_prev_constructor_standing",
+    "drv_podium_rate_last5",
+    "drv_avg_finish_last5",
+    "drv_no_history",
+    "con_podium_rate_last5",
+    "con_avg_finish_last5",
+    "con_no_history",
+    "con_mech_dnf_rate_last10",
+    "drv_finish_rate_last10"
+  ],
+  "shap": {
+    "algorithm": "permutation",
+    "background_rows": 50,
+    "max_evals": 39,
+    "seed": 42
+  },
+  "no_time_min_grid": 16
+}

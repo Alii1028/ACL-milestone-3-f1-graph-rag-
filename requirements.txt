@@ -1,0 +1,23 @@
+# Python 3.12 (TensorFlow does not support 3.9 or 3.13+ here).
+#   python3.12 -m venv .venv && .venv/bin/pip install -r requirements.txt
+
+# knowledge graph
+neo4j>=6.0
+
+# preprocessing (Member 1)
+sentence-transformers>=6.0
+rapidfuzz>=3.0
+
+# podium model (Member 2): the saved preprocessing was pickled with scikit-learn 1.9.1 and the
+# network saved with TensorFlow 2.22 / Keras 3 - keep these pinned so the artifacts load unchanged
+scikit-learn==1.9.1
+tensorflow==2.22.0
+keras==3.16.0
+shap==0.54.1
+joblib>=1.4
+pandas>=2.2
+numpy>=2.0
+matplotlib>=3.8
+
+# tests
+pytest>=8
