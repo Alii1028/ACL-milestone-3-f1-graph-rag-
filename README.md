@@ -136,7 +136,7 @@ python -m evaluation.eval_retrieval --method rules
 python -m evaluation.eval_prediction                # prediction explanation cases (Member 2)
 ```
 
-- `evaluation/qa_test_set.json`: 50 question-answering items covering 4 per retrieval intent,
+- `evaluation/qa_test_set.json`: 52 question-answering items covering 4 per retrieval intent,
   ambiguous names, clarification answers, follow-ups, out-of-scope questions, empty results and
   prediction routing. The gold facts are the rows of the correct template at evaluation time, not
   hand-written numbers.
