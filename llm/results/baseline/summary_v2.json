@@ -1,0 +1,61 @@
+{
+ "label": "preliminary CSV evaluation, split metrics",
+ "version": "baseline",
+ "note": "Original summary.json is unchanged. context_complete is that original correctness.",
+ "models": [
+  {
+   "model_id": "allam-2-7b",
+   "prompting": "few-shot",
+   "n": 33,
+   "answer_correctness": 0.7,
+   "context_completeness": 0.15,
+   "faithfulness_original": 0.67,
+   "faithfulness_associations": 0.67
+  },
+  {
+   "model_id": "allam-2-7b",
+   "prompting": "zero-shot",
+   "n": 33,
+   "answer_correctness": 0.79,
+   "context_completeness": 0.15,
+   "faithfulness_original": 0.76,
+   "faithfulness_associations": 0.76
+  },
+  {
+   "model_id": "openai/gpt-oss-120b",
+   "prompting": "few-shot",
+   "n": 33,
+   "answer_correctness": 0.64,
+   "context_completeness": 0.18,
+   "faithfulness_original": 0.88,
+   "faithfulness_associations": 0.85
+  },
+  {
+   "model_id": "openai/gpt-oss-120b",
+   "prompting": "zero-shot",
+   "n": 33,
+   "answer_correctness": 0.55,
+   "context_completeness": 0.06,
+   "faithfulness_original": 0.91,
+   "faithfulness_associations": 0.91
+  },
+  {
+   "model_id": "qwen/qwen3.8-27b",
+   "prompting": "few-shot",
+   "n": 33,
+   "answer_correctness": 0.91,
+   "context_completeness": 0.45,
+   "faithfulness_original": 0.97,
+   "faithfulness_associations": 0.97
+  },
+  {
+   "model_id": "qwen/qwen3.8-27b",
+   "prompting": "zero-shot",
+   "n": 33,
+   "answer_correctness": 0.88,
+   "context_completeness": 0.3,
+   "faithfulness_original": 0.97,
+   "faithfulness_associations": 0.97
+  }
+ ]
+}

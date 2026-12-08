@@ -19,5 +19,8 @@ pandas>=2.2
 numpy>=2.0
 matplotlib>=3.8
 
+# LLM layer (Member 3). The key stays in .env (GROQ_API_KEY), which is git-ignored.
+groq>=0.31
+
 # tests
 pytest>=8
