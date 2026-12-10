@@ -188,6 +188,25 @@ def _edited(draft, name, key):
     draft["result"] = None
 
 
+def _number(value):
+    """Dropdown label: up to four decimals, no trailing zeros."""
+    return f"{round(value, 4):g}"
+
+
+def feature_choices(spec, value=None):
+    """Every value in the feature's valid range, one per step, plus the pre-filled value.
+
+    Pre-race values often fall between steps. They are offered exactly, never rounded,
+    so choosing a dropdown instead of typing does not change a prediction."""
+    cast = int if spec.kind == "int" else float
+    count = round((spec.max - spec.min) / spec.step)
+    choices = [cast(round(spec.min + i * spec.step, 4)) for i in range(count + 1)]
+    if value is not None:
+        current = cast(value)
+        choices = sorted([c for c in choices if _number(c) != _number(current)] + [current])
+    return choices
+
+
 def _feature_input(draft, spec, key):
     name = spec.name
     value = draft["values"][name]
@@ -197,10 +216,17 @@ def _feature_input(draft, spec, key):
     if spec.kind == "flag":
         st.selectbox(label, ["", "No", "Yes"], index={None: 0, "": 0, 0: 1, 1: 2}[value],
                      format_func=lambda choice: choice or "Choose a value", **options)
+        st.caption("Yes or No")
     else:
-        cast = int if spec.kind == "int" else float
-        st.number_input(label, value=None if value is None else cast(value),
-                        step=cast(spec.step), placeholder="Enter a value", **options)
+        # Built once per draft, so the list stays the same while the user changes the value.
+        choices = draft.setdefault("choices", {})
+        if name not in choices:
+            choices[name] = [None, *feature_choices(spec, value)]
+        current = None if value is None else (int if spec.kind == "int" else float)(value)
+        st.selectbox(label, choices[name], index=choices[name].index(current),
+                     format_func=lambda choice: "Choose a value" if choice is None else _number(choice),
+                     **options)
+        st.caption(f"Range {spec.describe_range()}")
     if draft["source"].get(name) == "default":
         st.caption(f"Training-median default · {value}")
 

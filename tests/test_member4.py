@@ -9,14 +9,14 @@ import pytest
 
 from llm.client import LLMCallError, MissingAPIKey
 from llm.models import MODEL_IDS
-from prediction.features import FEATURES, prefill
+from prediction.features import FEATURES, FEATURE_SPECS, prefill
 from preprocessing.pipeline import analyze
 from retrieval.retriever import Retriever
 from retrieval.templates import get_template
 from session.chat import Conversation, submit
 from session.podium import prepare_prediction, score, validate_features
 from session.turn_log import append_turn
-from session.views import draw_subgraph
+from session.views import draw_subgraph, feature_choices
 
 
 @pytest.fixture
@@ -230,7 +230,7 @@ def test_streamlit_rerun_and_prediction_navigation(tmp_path, monkeypatch):
     app.chat_input[0].set_value("Predict Lando Norris at the 2024 Miami Grand Prix").run()
     assert not app.exception
     assert app.radio[0].value == "Podium Prediction"
-    assert len(app.number_input) + len(app.selectbox) == len(FEATURES)
+    assert len(app.selectbox) == len(FEATURES) and not app.number_input
     assert not app.metric
     predict = next(b for b in app.button if b.label == "Predict")
     predict.click().run()
@@ -238,11 +238,11 @@ def test_streamlit_rerun_and_prediction_navigation(tmp_path, monkeypatch):
     assert {m.label for m in app.metric} == {"Podium probability", "Predicted class", "Actual finish"}
     assert next(m.value for m in app.metric if m.label == "Actual finish") == "P1"
     assert app.get("image") or app.get("imgs")
-    app.number_input[0].set_value(6).run()
+    app.selectbox[0].set_value(6).run()
     assert not app.metric
     app.radio[0].set_value("Chat").run()
     app.radio[0].set_value("Podium Prediction").run()
-    assert app.number_input[0].value == 6
+    assert app.selectbox[0].value == 6
     assert len((tmp_path / "turns.jsonl").read_text(encoding="utf-8").splitlines()) == 2
     next(b for b in app.button if b.label == "Reset session").click().run()
     assert app.radio[0].value == "Chat"
@@ -371,3 +371,16 @@ def test_streamlit_lineup_cannot_be_emptied_and_suggestions_ask():
     assert not app.exception
     assert app.pills(key="lineup").value == MODEL_IDS[:2]
     assert len([b for b in app.button if b.key and b.key.startswith("try_")]) == 4
+
+
+def test_dropdown_choices_cover_the_range_and_keep_prefilled_values():
+    prefilled = prefill(846, 1126)["values"]
+    for name, spec in FEATURE_SPECS.items():
+        if spec.kind == "flag":
+            continue
+        choices = feature_choices(spec)
+        assert choices[0] == spec.min and choices[-1] == spec.max
+        offered = feature_choices(spec, prefilled[name])
+        assert prefilled[name] in offered
+        assert offered == sorted(offered)
+        assert all(spec.min <= value <= spec.max for value in offered)
