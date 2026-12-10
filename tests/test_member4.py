@@ -230,7 +230,7 @@ def test_streamlit_rerun_and_prediction_navigation(tmp_path, monkeypatch):
     app.chat_input[0].set_value("Predict Lando Norris at the 2024 Miami Grand Prix").run()
     assert not app.exception
     assert app.radio[0].value == "Podium Prediction"
-    assert len(app.number_input) + len(app.selectbox) - 2 == len(FEATURES)
+    assert len(app.number_input) + len(app.selectbox) == len(FEATURES)
     assert not app.metric
     predict = next(b for b in app.button if b.label == "Predict")
     predict.click().run()
@@ -323,7 +323,51 @@ def test_streamlit_displays_two_answers_and_graph_once(tmp_path, monkeypatch):
     assert len(app.columns) == 2
     assert [e.value for e in app.error] == ["API connection error", "API connection error"]
     original = [m.value for m in app.markdown]
-    app.selectbox[1].set_value(MODEL_IDS[2]).run()
+    app.pills(key="lineup").set_value(list(MODEL_IDS)).run()
     assert [m.value for m in app.markdown] == original
     assert len(calls) == 1
     assert len((tmp_path / "turns.jsonl").read_text(encoding="utf-8").splitlines()) == 1
+
+
+@pytest.mark.parametrize("lineup", [MODEL_IDS[2:], MODEL_IDS], ids=["solo", "all-three"])
+def test_streamlit_answers_with_the_chosen_number_of_models(lineup, tmp_path, monkeypatch):
+    from streamlit.testing.v1 import AppTest
+
+    monkeypatch.setenv("F1_TURN_LOG", str(tmp_path / "turns.jsonl"))
+    asked = []
+
+    class FixtureRetriever:
+        def retrieve(self, intent, metrics, params):
+            template = get_template(intent, metrics[0])
+            block = {"template": template.name, "cypher": template.cypher.strip(), "params": {},
+                     "columns": ["Winner"], "rows": [{"Winner": "Lando Norris"}], "empty": False,
+                     "description": template.description}
+            return {"empty": False, "blocks": [block]}
+
+    def rules_submit(state, message, models, _get_retriever):
+        return submit(state, message, models, FixtureRetriever,
+                      analyze_message=partial(analyze, method="rules"))
+
+    def complete(messages, model_id):
+        asked.append(model_id)
+        return {"answer": "Lando Norris", "model_id": model_id, "latency_ms": 100 * len(asked),
+                "input_tokens": 20, "output_tokens": 4}
+
+    monkeypatch.setattr("session.chat.submit", rules_submit)
+    monkeypatch.setattr("llm.answer.complete", complete)
+    app = AppTest.from_file(str(Path(__file__).resolve().parents[1] / "app.py"), default_timeout=60).run()
+    app.pills(key="lineup").set_value(list(lineup)).run()
+    app.chat_input[0].set_value("Who won the 2024 Miami Grand Prix?").run()
+    assert not app.exception
+    assert asked == list(lineup)
+    assert [t.value for t in app.markdown].count("Lando Norris") == len(lineup)
+
+
+def test_streamlit_lineup_cannot_be_emptied_and_suggestions_ask():
+    from streamlit.testing.v1 import AppTest
+
+    app = AppTest.from_file(str(Path(__file__).resolve().parents[1] / "app.py"), default_timeout=60).run()
+    app.pills(key="lineup").set_value([]).run()
+    assert not app.exception
+    assert app.pills(key="lineup").value == MODEL_IDS[:2]
+    assert len([b for b in app.button if b.key and b.key.startswith("try_")]) == 4

@@ -1,0 +1,159 @@
+/* Pit Wall design system. Colours and type live in .streamlit/config.toml; this file adds
+   the custom components and motion. See DESIGN.md. */
+
+:root {
+  --pw-ink: #14201c;
+  --pw-muted: #57625c;
+  --pw-paper: #f5f4ee;
+  --pw-card: #ffffff;
+  --pw-line: #dcd9cb;
+  --pw-green: #0b5d4b;
+  --pw-rail: #0e2621;
+  --pw-lime: #d4f25a;
+  --pw-up: #c2364a;      /* raises the podium probability */
+  --pw-down: #2a6fc4;    /* lowers it */
+  --pw-model-0: #2a78d6;
+  --pw-model-1: #d9591f;
+  --pw-model-2: #a8327e;
+  --pw-ease: cubic-bezier(.2, .8, .2, 1);
+  --pw-shadow: 0 1px 2px rgba(20, 32, 28, .05), 0 8px 24px -12px rgba(20, 32, 28, .14);
+  --pw-shadow-lift: 0 2px 4px rgba(20, 32, 28, .06), 0 18px 36px -16px rgba(20, 32, 28, .26);
+  --pw-mono: "JetBrains Mono", ui-monospace, monospace;
+  --pw-display: "Space Grotesk", "Inter", sans-serif;
+}
+
+@keyframes pw-rise { from { opacity: 0; transform: translateY(14px); } }
+@keyframes pw-fill { from { transform: scaleX(0); } }
+@keyframes pw-swipe { from { background-size: 0 .36em; } }
+@keyframes pw-lamp {
+  0%, 8% { background: #3a2a2a; box-shadow: none; }
+  12%, 82% { background: #e5262f; box-shadow: 0 0 12px 2px rgba(229, 38, 47, .65); }
+  86%, 100% { background: #3a2a2a; box-shadow: none; }
+}
+
+/* ---------- sidebar brand ---------- */
+.pw-brand { display: flex; align-items: center; gap: .75rem; margin-bottom: .5rem; }
+.pw-brand strong { display: block; font: 700 1.45rem/1.1 var(--pw-display); color: #fff; letter-spacing: -.01em; }
+.pw-brand small { color: #a9c0b6; font-size: .75rem; }
+.pw-flag {
+  width: 34px; height: 34px; border-radius: 9px; flex: none;
+  background: conic-gradient(var(--pw-lime) 25%, var(--pw-rail) 0 50%, var(--pw-lime) 0 75%, var(--pw-rail) 0) 0 0 / 17px 17px;
+  border: 1px solid #2c5348;
+}
+
+/* ---------- hero ---------- */
+.pw-hero { display: grid; grid-template-columns: 1.35fr 1fr; gap: 2rem; align-items: center; padding: .5rem 0 .25rem; }
+.pw-hero > * { animation: pw-rise .7s var(--pw-ease) both; }
+.pw-eyebrow {
+  display: inline-block; margin: 0 0 1rem; padding: .3rem .75rem; border-radius: 99px;
+  background: var(--pw-rail); color: var(--pw-lime); font: 600 .72rem/1.4 var(--pw-mono);
+  letter-spacing: .08em; text-transform: uppercase;
+}
+.pw-hero h1 { margin: 0 0 1rem; padding: 0; font: 700 clamp(2.2rem, 4.4vw, 3.6rem)/1.05 var(--pw-display); letter-spacing: -.03em; color: var(--pw-ink); }
+.pw-marker {
+  background: linear-gradient(var(--pw-lime), var(--pw-lime)) 0 90% / 100% .36em no-repeat;
+  animation: pw-swipe .9s .45s var(--pw-ease) both;
+}
+.pw-lede { max-width: 34rem; margin: 0; color: var(--pw-muted); font-size: 1.05rem; line-height: 1.6; }
+.pw-track { width: 100%; max-width: 380px; justify-self: end; animation-delay: .15s; }
+
+.pw-stats { display: grid; grid-template-columns: repeat(4, 1fr); margin: 1.25rem 0 .5rem; padding: 0; list-style: none; border-block: 1px solid var(--pw-line); }
+.pw-stats li { margin: 0; padding: .85rem 1rem; animation: pw-rise .6s var(--pw-ease) both; animation-delay: calc(.25s + var(--i) * 70ms); }
+.pw-stats li + li { border-left: 1px solid var(--pw-line); }
+.pw-stats b { display: block; font: 600 1.5rem/1.2 var(--pw-display); color: var(--pw-green); font-variant-numeric: tabular-nums; }
+.pw-stats span { color: var(--pw-muted); font-size: .8rem; }
+
+/* ---------- suggestion cards ---------- */
+[class*="st-key-try_"] { animation: pw-rise .6s .4s var(--pw-ease) both; }
+[class*="st-key-try_"] button {
+  justify-content: flex-start; text-align: left; min-height: 5.5rem; padding: .9rem 1.1rem;
+  border-radius: 16px; background: var(--pw-card); box-shadow: var(--pw-shadow);
+  transition: transform .2s var(--pw-ease), box-shadow .2s var(--pw-ease), border-color .2s;
+}
+[class*="st-key-try_"] button:hover { transform: translateY(-3px); box-shadow: var(--pw-shadow-lift); border-color: var(--pw-green); }
+[class*="st-key-try_"] button > div { justify-content: flex-start; width: 100%; gap: .75rem; }
+[class*="st-key-try_"] button p { text-align: left; }
+
+/* ---------- start lights (loading) ---------- */
+.pw-lights { display: inline-flex; align-items: center; gap: 1rem; padding: .7rem 1.1rem; border-radius: 99px; background: #111714; color: #e8efe9; font: 500 .85rem var(--pw-mono); }
+.pw-lamps { display: inline-flex; gap: .4rem; }
+.pw-lamps i { width: 15px; height: 15px; border-radius: 50%; background: #3a2a2a; animation: pw-lamp 2.4s linear infinite; animation-delay: calc(var(--i) * .28s); }
+
+/* ---------- pipeline trail ---------- */
+.pw-flow { display: flex; flex-wrap: wrap; gap: .5rem 1.6rem; margin: 0 0 .25rem; padding: 0; list-style: none; }
+.pw-flow li { position: relative; margin: 0; padding: .45rem .8rem; border: 1px solid var(--pw-line); border-radius: 10px; background: var(--pw-card); }
+.pw-flow li + li::before { content: "→"; position: absolute; left: -1.2rem; top: 50%; transform: translateY(-50%); color: var(--pw-green); font-weight: 700; }
+.pw-flow span { display: block; color: var(--pw-muted); font: 600 .62rem/1.5 var(--pw-mono); text-transform: uppercase; letter-spacing: .08em; }
+.pw-flow b { font-size: .84rem; font-weight: 600; color: var(--pw-ink); }
+
+/* ---------- model reply cards ---------- */
+[class*="st-key-reply_"] {
+  background: var(--pw-card); box-shadow: var(--pw-shadow); border-top-width: 4px !important;
+  transition: transform .2s var(--pw-ease), box-shadow .2s var(--pw-ease);
+}
+[class*="st-key-reply_"]:hover { transform: translateY(-2px); box-shadow: var(--pw-shadow-lift); }
+[class*="st-key-reply_m0_"] { border-top-color: var(--pw-model-0) !important; }
+[class*="st-key-reply_m1_"] { border-top-color: var(--pw-model-1) !important; }
+[class*="st-key-reply_m2_"] { border-top-color: var(--pw-model-2) !important; }
+.pw-model { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+.pw-model i { width: 10px; height: 10px; border-radius: 50%; background: var(--model); }
+.pw-model b { font: 600 1rem var(--pw-display); color: var(--pw-ink); }
+.pw-fastest { margin-left: auto; padding: .15rem .6rem; border-radius: 99px; background: var(--pw-lime); color: var(--pw-ink); font: 600 .68rem/1.6 var(--pw-mono); font-style: normal; text-transform: uppercase; letter-spacing: .04em; }
+.pw-telemetry { padding-top: .6rem; border-top: 1px dashed var(--pw-line); }
+.pw-lap-bar { height: 6px; border-radius: 99px; background: #edebe1; overflow: hidden; }
+.pw-lap-bar i { display: block; height: 100%; border-radius: 99px; background: var(--model); transform-origin: left; }
+.pw-nums { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .25rem 1rem; margin-top: .4rem; color: var(--pw-muted); font: 400 .72rem var(--pw-mono); }
+
+/* the newest turn animates in; older turns stay still */
+.st-key-turn_latest .pw-flow li { animation: pw-rise .45s var(--pw-ease) both; animation-delay: calc(var(--i) * 130ms); }
+.st-key-turn_latest [class*="st-key-reply_"] { animation: pw-rise .55s var(--pw-ease) both; }
+.st-key-turn_latest [class*="_p0_"] { animation-delay: .5s; }
+.st-key-turn_latest [class*="_p1_"] { animation-delay: .65s; }
+.st-key-turn_latest [class*="_p2_"] { animation-delay: .8s; }
+.st-key-turn_latest .pw-lap-bar i { animation: pw-fill 1.1s .9s var(--pw-ease) both; }
+
+/* ---------- prediction gauge ---------- */
+.pw-gauge { padding: 1.1rem 1rem 1.2rem; border-radius: 18px; background: var(--pw-rail); text-align: center; box-shadow: var(--pw-shadow); animation: pw-rise .5s var(--pw-ease) both; }
+.pw-dial { display: block; width: 100%; max-width: 340px; margin: 0 auto; }
+.pw-verdict { display: block; margin-top: .4rem; color: #fff; font: 600 1.15rem var(--pw-display); }
+.pw-check { display: inline-block; margin-top: .6rem; padding: .25rem .75rem; border-radius: 99px; font: 500 .75rem var(--pw-mono); border: 1px solid #3d6b5e; color: #d7e5de; }
+
+/* ---------- contribution bars ---------- */
+.pw-legend { display: flex; gap: 1.25rem; margin-bottom: .6rem; color: var(--pw-muted); font-size: .8rem; }
+.pw-legend i { display: inline-block; width: 10px; height: 10px; margin-right: .4rem; border-radius: 3px; }
+.pw-shap { margin: 0; padding: 0; list-style: none; }
+.pw-shap li { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) 5rem; gap: .9rem; align-items: center; margin: 0; padding: .45rem .4rem; border-radius: 8px; transition: background .15s; }
+.pw-shap li:hover { background: var(--pw-paper); }
+.pw-shap .pw-name { font-size: .85rem; line-height: 1.35; color: var(--pw-ink); }
+.pw-shap .pw-name small { display: block; color: var(--pw-muted); font: 400 .72rem var(--pw-mono); }
+.pw-axis { position: relative; height: 14px; }
+.pw-axis::before { content: ""; position: absolute; left: 50%; top: -4px; bottom: -4px; width: 1px; background: #bdb9a8; }
+.pw-axis i { position: absolute; top: 0; height: 100%; width: var(--w); animation: pw-fill .8s var(--pw-ease) both; animation-delay: calc(.3s + var(--i) * 70ms); }
+.pw-axis i.up { left: calc(50% + 1px); background: var(--pw-up); border-radius: 0 4px 4px 0; transform-origin: left; }
+.pw-axis i.down { right: 50%; background: var(--pw-down); border-radius: 4px 0 0 4px; transform-origin: right; }
+.pw-shap .pw-pp { text-align: right; font: 600 .8rem var(--pw-mono); color: var(--pw-ink); }
+
+/* ---------- Streamlit chrome ---------- */
+[data-testid="stMetric"] { background: var(--pw-card); box-shadow: var(--pw-shadow); }
+[data-testid="stChatInput"] { box-shadow: var(--pw-shadow-lift); border-radius: 99px; }
+.st-key-predict button { min-height: 3rem; font-weight: 600; transition: transform .15s var(--pw-ease), box-shadow .15s; }
+.st-key-predict button:hover { transform: translateY(-2px); box-shadow: var(--pw-shadow-lift); }
+[class*="st-key-panel_"] { background: var(--pw-card); box-shadow: var(--pw-shadow); }
+
+@media (max-width: 800px) {
+  .pw-hero { grid-template-columns: 1fr; }
+  .pw-track { display: none; }
+  .pw-stats { grid-template-columns: repeat(2, 1fr); }
+  .pw-stats li:nth-child(3) { border-left: 0; }
+  .pw-shap li { grid-template-columns: 1fr 4.5rem; }
+  .pw-axis { grid-column: 1 / -1; order: 3; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stApp *, .stApp *::before, .stApp *::after { animation: none !important; transition: none !important; }
+}
+
+/* Streamlit indents lists inside st.html; these lists are layout, not prose. */
+ul.pw-stats, ol.pw-flow, ul.pw-shap { padding-left: 0 !important; margin-left: 0 !important; }
+ul.pw-stats > li, ol.pw-flow > li, ul.pw-shap > li { margin-left: 0 !important; }
+[class*="st-key-try_"] button p { white-space: normal; overflow: visible; }

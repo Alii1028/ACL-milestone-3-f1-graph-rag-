@@ -11,10 +11,14 @@ the language model only turns those facts into sentences.
    python3.12 -m venv .venv && source .venv/bin/activate
    pip install -r requirements.txt
    ```
-2. **Neo4j** with the Milestone 2 graph (51,113 nodes, 163,510 relationships), built with the
-   Milestone 2 `Create_kg.py` from the CSVs in `data/`.
+2. **Neo4j**, installed and running.
 3. **Credentials**: `cp config.example.txt config.txt` and fill in `URI`, `USERNAME`, `PASSWORD`
    (optional `DATABASE`). `config.txt` is git-ignored, like any API key file.
+4. **Knowledge graph**: build the Milestone 2 graph from the CSVs in `data/`:
+   ```bash
+   python Create_kg.py
+   ```
+   It should report 51,113 nodes and 163,510 relationships. Running it again creates no duplicates.
 
 ## Repository layout
 
@@ -197,8 +201,9 @@ training feature ranges and pre-race table are read from that directory.
 
 ### Chat
 
-Choose two models in the sidebar. Each submitted message resolves intent and
-entities once and shares one set of results across both answer columns. List-type
+Put one, two or all three models on the grid in the sidebar. Each submitted message
+resolves intent and entities once and shares one set of results across all answer
+cards. The interface design is described in [session/DESIGN.md](session/DESIGN.md). List-type
 templates can also run their existing companion query to draw the subgraph. Model
 selection applies to future turns. The entity cache, pending clarification and
 historical answers are scoped to the current browser session. Reset clears that
@@ -250,7 +255,7 @@ flowchart LR
     S[Session cache and clarification]
     R[Parameterized Cypher retrieval]
     KG[(Shared Milestone 2 Neo4j graph)]
-    L[Two Groq models with factual fallback]
+    L[One to three Groq models with factual fallback]
     F[Pre-race CSV lookup and feature validation]
     M[Saved preprocessing and podium model]
     E[Live SHAP and explanation prompt]

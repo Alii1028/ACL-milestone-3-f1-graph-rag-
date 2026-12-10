@@ -23,7 +23,7 @@ matplotlib>=3.8
 groq>=0.31
 
 # Streamlit UI and subgraph rendering (Graphviz Python package only)
-streamlit>=1.45
+streamlit>=1.68
 graphviz>=0.20
 
 # tests
