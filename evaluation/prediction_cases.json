@@ -1,0 +1,27 @@
+{
+  "description": "Driver-and-race explanation cases (Member 2). 'chat' cases are pre-filled from the Milestone 1 pre-race table, as the chat route does; 'manual' cases give every feature, as the form does. The expected class is not written here: the script reports predicted vs actual.",
+  "cases": [
+    {"id": "PR1", "mode": "chat", "driver": "max_verstappen", "race": "2023 Monaco Grand Prix", "why": "pole sitter, expected confident podium"},
+    {"id": "PR2", "mode": "chat", "driver": "norris", "race": "2024 Miami Grand Prix", "why": "P5 start, probability just above the 0.19 threshold"},
+    {"id": "PR3", "mode": "chat", "driver": "sargeant", "race": "2024 Bahrain Grand Prix", "why": "back-of-grid car, expected non-podium"},
+    {"id": "PR4", "mode": "chat", "driver": "gasly", "race": "2020 Italian Grand Prix", "why": "surprise win from P10: a missed podium (false negative)"},
+    {"id": "PR5", "mode": "chat", "driver": "alonso", "race": "2023 Bahrain Grand Prix", "why": "P5 start to P3: a near-threshold false negative"},
+    {"id": "PR6", "mode": "chat", "driver": "leclerc", "race": "2022 Monaco Grand Prix", "why": "pole but finished 4th: a false positive"},
+    {"id": "PR7", "mode": "chat", "driver": "piastri", "race": "2023 Bahrain Grand Prix", "why": "rookie debut from P18: no driver history"},
+    {"id": "PR8", "mode": "chat", "driver": "hamilton", "race": "2021 Abu Dhabi Grand Prix", "grid": 2, "why": "grid given in the chat message"},
+    {"id": "PR9", "mode": "manual", "why": "manual entry: mid-field driver, P8, average form",
+     "values": {"grid_model": 8, "pit_lane_start": 0, "q_gap_pct": 1.2, "has_q_time": 1, "has_quali": 1,
+                "grid_vs_quali_delta": 0, "drv_pts_before": 40, "drv_wins_before": 0, "has_prev_driver_standing": 1,
+                "con_wins_before": 0, "has_prev_constructor_standing": 1, "drv_podium_rate_last5": 0.2,
+                "drv_avg_finish_last5": 7.4, "drv_no_history": 0, "con_podium_rate_last5": 0.1,
+                "con_avg_finish_last5": 8.5, "con_no_history": 0, "con_mech_dnf_rate_last10": 0.1,
+                "drv_finish_rate_last10": 0.9}},
+    {"id": "PR10", "mode": "manual", "why": "manual entry with an invalid value: must be refused, no probability",
+     "values": {"grid_model": 0, "pit_lane_start": 0, "q_gap_pct": 1.2, "has_q_time": 1, "has_quali": 1,
+                "grid_vs_quali_delta": 0, "drv_pts_before": 40, "drv_wins_before": 0, "has_prev_driver_standing": 1,
+                "con_wins_before": 0, "has_prev_constructor_standing": 1, "drv_podium_rate_last5": 1.4,
+                "drv_avg_finish_last5": 7.4, "drv_no_history": 0, "con_podium_rate_last5": 0.1,
+                "con_avg_finish_last5": 8.5, "con_no_history": 0, "con_mech_dnf_rate_last10": 0.1,
+                "drv_finish_rate_last10": 0.9}}
+  ]
+}

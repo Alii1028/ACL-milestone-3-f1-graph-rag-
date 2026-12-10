@@ -1,0 +1,10 @@
+# secrets: Neo4j credentials and LLM API keys stay out of the repo
+config.txt
+.env
+*.key
+# python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+session/turns.jsonl

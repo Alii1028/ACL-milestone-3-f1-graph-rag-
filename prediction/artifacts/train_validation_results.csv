@@ -1,0 +1,7 @@
+Model,Split,ROC-AUC,PR-AUC,F1,Precision,Recall,Threshold,Configuration
+Logistic Regression,train,0.9284701385997737,0.6851908161007308,0.661,0.6374156219864995,0.6863966770508827,0.39,"median imputation + scaling + L2 Logistic Regression, C=5"
+Logistic Regression,validation,0.9321403671856844,0.736305059171872,0.6974789915966386,0.6859504132231405,0.7094017094017094,0.39,"median imputation + scaling + L2 Logistic Regression, C=5"
+Random Forest,train,0.9681846692532384,0.8509709070294109,0.7498897220996912,0.651840490797546,0.8826583592938733,0.28,"{""class_weight"": null, ""label"": ""RF smaller leaves"", ""max_depth"": 8, ""min_samples_leaf"": 2, ""n_estimators"": 300}"
+Random Forest,validation,0.9330183076406641,0.7228550495634312,0.6956521739130435,0.6470588235294118,0.7521367521367521,0.28,"{""class_weight"": null, ""label"": ""RF smaller leaves"", ""max_depth"": 8, ""min_samples_leaf"": 2, ""n_estimators"": 300}"
+Shallow Neural Network,train,0.9413925412652508,0.7211199533672941,0.6642998027613413,0.5356234096692112,0.8743509865005192,0.19,"{""dropout"": 0.15, ""hidden_units"": [32, 16], ""l2_strength"": 0.0001, ""label"": ""NN base"", ""learning_rate"": 0.001}"
+Shallow Neural Network,validation,0.9303070209414621,0.7458625560896416,0.7011070110701108,0.6168831168831169,0.811965811965812,0.19,"{""dropout"": 0.15, ""hidden_units"": [32, 16], ""l2_strength"": 0.0001, ""label"": ""NN base"", ""learning_rate"": 0.001}"

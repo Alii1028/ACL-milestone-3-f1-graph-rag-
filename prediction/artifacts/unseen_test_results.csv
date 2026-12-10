@@ -1,0 +1,4 @@
+Model,Split,ROC-AUC,PR-AUC,F1,Precision,Recall,Threshold,Configuration
+Logistic Regression,test,0.9342830882352942,0.7187731258205864,0.6761904761904762,0.6574074074074074,0.696078431372549,0.39,"median imputation + scaling + L2 Logistic Regression, C=5"
+Random Forest,test,0.9341894744008715,0.6915785502151913,0.6666666666666666,0.56,0.8235294117647058,0.28,"{""class_weight"": null, ""label"": ""RF smaller leaves"", ""max_depth"": 8, ""min_samples_leaf"": 2, ""n_estimators"": 300}"
+Shallow Neural Network,test,0.9323682598039215,0.6975959634474866,0.6517690875232774,0.5255255255255256,0.8578431372549019,0.19,"{""dropout"": 0.15, ""hidden_units"": [32, 16], ""l2_strength"": 0.0001, ""label"": ""NN base"", ""learning_rate"": 0.001}"

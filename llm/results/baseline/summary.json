@@ -1,0 +1,77 @@
+{
+ "label": "preliminary CSV evaluation",
+ "source": "csv",
+ "version": "baseline",
+ "classifier": "rules",
+ "items": 52,
+ "pipeline_success": 0.85,
+ "out_of_scope_refusal": 0.8,
+ "models": [
+  {
+   "model_id": "allam-2-7b",
+   "prompting": "few-shot",
+   "n": 33,
+   "correctness": 0.15,
+   "faithfulness": 0.67,
+   "mean_latency_ms": 3929.07,
+   "mean_input_tokens": 942.42,
+   "mean_output_tokens": 92.39,
+   "api_errors": 0
+  },
+  {
+   "model_id": "allam-2-7b",
+   "prompting": "zero-shot",
+   "n": 33,
+   "correctness": 0.15,
+   "faithfulness": 0.76,
+   "mean_latency_ms": 1037.12,
+   "mean_input_tokens": 545.42,
+   "mean_output_tokens": 79.18,
+   "api_errors": 0
+  },
+  {
+   "model_id": "openai/gpt-oss-120b",
+   "prompting": "few-shot",
+   "n": 33,
+   "correctness": 0.18,
+   "faithfulness": 0.88,
+   "mean_latency_ms": 588.69,
+   "mean_input_tokens": 832.91,
+   "mean_output_tokens": 86.0,
+   "api_errors": 0
+  },
+  {
+   "model_id": "openai/gpt-oss-120b",
+   "prompting": "zero-shot",
+   "n": 33,
+   "correctness": 0.06,
+   "faithfulness": 0.91,
+   "mean_latency_ms": 597.94,
+   "mean_input_tokens": 515.91,
+   "mean_output_tokens": 87.82,
+   "api_errors": 0
+  },
+  {
+   "model_id": "qwen/qwen3.8-27b",
+   "prompting": "few-shot",
+   "n": 33,
+   "correctness": 0.45,
+   "faithfulness": 0.97,
+   "mean_latency_ms": 635.06,
+   "mean_input_tokens": 849.33,
+   "mean_output_tokens": 85.36,
+   "api_errors": 0
+  },
+  {
+   "model_id": "qwen/qwen3.8-27b",
+   "prompting": "zero-shot",
+   "n": 33,
+   "correctness": 0.3,
+   "faithfulness": 0.97,
+   "mean_latency_ms": 844.16,
+   "mean_input_tokens": 494.33,
+   "mean_output_tokens": 64.18,
+   "api_errors": 0
+  }
+ ]
+}

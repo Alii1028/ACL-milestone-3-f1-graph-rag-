@@ -1,0 +1,31 @@
+# "Pit Wall" design tokens. See session/DESIGN.md.
+[theme]
+base = "light"
+primaryColor = "#0b5d4b"
+backgroundColor = "#f5f4ee"
+secondaryBackgroundColor = "#ffffff"
+textColor = "#14201c"
+linkColor = "#0b5d4b"
+borderColor = "#dcd9cb"
+baseRadius = "14px"
+buttonRadius = "full"
+showWidgetBorder = true
+showSidebarBorder = false
+font = "Inter:https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+headingFont = "'Space Grotesk':https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&display=swap"
+codeFont = "'JetBrains Mono':https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap"
+
+[theme.sidebar]
+backgroundColor = "#0e2621"
+secondaryBackgroundColor = "#173a32"
+textColor = "#eef4ec"
+borderColor = "#2c5348"
+primaryColor = "#d4f25a"
+linkColor = "#d4f25a"
+codeBackgroundColor = "#173a32"
+
+[client]
+toolbarMode = "minimal"
+
+[browser]
+gatherUsageStats = false
