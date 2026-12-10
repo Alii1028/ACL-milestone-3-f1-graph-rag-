@@ -14,6 +14,8 @@ If the Groq call fails, the reply is a direct reading of the rows
 Owner: Member 3 - LLM layer
 """
 
+from time import perf_counter
+
 from retrieval.retriever import OUT_OF_SCOPE_MESSAGE, PREDICTION_MESSAGE, describe
 
 from .client import API_ERROR, LLMCallError, MissingAPIKey, complete
@@ -87,9 +89,12 @@ def answer_turn(question, analysis, check, retrieval=None, slots=None, model_id=
     base["model_id"] = model_id
     base["prompt"] = messages
     base["prompting"] = prompting
+    started = perf_counter()
     try:
         done = complete(messages, model_id)
-    except (LLMCallError, MissingAPIKey):
+    except (LLMCallError, MissingAPIKey) as exc:
+        if isinstance(exc, LLMCallError):
+            base["latency_ms"] = round((perf_counter() - started) * 1000, 1)
         base["answer"] = describe(retrieval)
         base["source"] = "fallback"
         base["error"] = API_ERROR

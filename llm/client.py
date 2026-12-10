@@ -33,6 +33,13 @@ class LLMCallError(RuntimeError):
     """The Groq call failed or returned no answer text."""
 
 
+def _first_choice(response):
+    choices = getattr(response, "choices", None)
+    if not isinstance(choices, (list, tuple)) or not choices or getattr(choices[0], "message", None) is None:
+        raise LLMCallError("malformed response")
+    return choices[0]
+
+
 def parse_env_text(text):
     """KEY=VALUE lines. Spaces around '=' are ignored. Values are not logged."""
     values = {}
@@ -112,7 +119,12 @@ def complete(messages, model_id):
     if spec.get("reasoning_effort"):
         kwargs["reasoning_effort"] = spec["reasoning_effort"]
 
-    client = get_client()
+    try:
+        client = get_client()
+    except MissingAPIKey:
+        raise
+    except Exception as exc:
+        raise LLMCallError("client setup failed") from exc
     started = time.perf_counter()
     try:
         response = _create(client, kwargs)
@@ -127,7 +139,7 @@ def complete(messages, model_id):
             raise LLMCallError("call failed") from exc
     latency_ms = round((time.perf_counter() - started) * 1000, 1)
 
-    choice = response.choices[0]
+    choice = _first_choice(response)
     answer = _visible_answer(choice.message)
     # A too-small budget can be spent entirely on the hidden trace. One retry.
     if not answer and getattr(choice, "finish_reason", None) == "length":
@@ -137,11 +149,11 @@ def complete(messages, model_id):
         except Exception as exc:
             raise LLMCallError("call failed") from exc
         latency_ms = round((time.perf_counter() - started) * 1000, 1)
-        answer = _visible_answer(response.choices[0].message)
+        answer = _visible_answer(_first_choice(response).message)
     if not answer:
         raise LLMCallError("empty answer")
 
-    usage = response.usage
+    usage = getattr(response, "usage", None)
     return {
         "answer": answer,
         "model_id": getattr(response, "model", None) or model_id,

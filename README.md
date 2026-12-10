@@ -151,3 +151,135 @@ _Member 4: `streamlit run app.py` and the views._
 ## Report
 
 _To be linked._
+
+## Member 4 integration
+
+### Windows setup
+
+From the repository root in PowerShell, use Python 3.12 and install the existing
+pinned model dependencies together with Streamlit and the Graphviz Python package.
+Streamlit renders DOT in the browser and does not require a system Graphviz installation.
+The first classified question loads the deployed MiniLM model from Hugging Face.
+A cached copy also works offline.
+
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+Copy-Item config.example.txt config.txt
+Copy-Item .env.example .env
+.\.venv\Scripts\python.exe -m streamlit run app.py
+```
+
+Copy the example files only when the target files are absent. In `config.txt`,
+configure the URI, username, password and optional database for the existing
+Milestone 2 graph. Set `NEO4J_CONFIG` to use a credentials file elsewhere.
+Set `GROQ_API_KEY` in the environment or in the ignored `.env` file. Missing Groq
+credentials still allow deterministic answers when Neo4j supplies the facts.
+The app uses the three compared model IDs in `llm/models.py`. Account access to
+those IDs is provider-dependent.
+
+If pip reaches the Windows path-length limit while unpacking TensorFlow, map
+the repository to an unused drive letter for the install. This example uses `X:`.
+
+```powershell
+subst X: (Get-Location).Path
+if ($LASTEXITCODE -ne 0) { throw 'Temporary drive mapping failed' }
+try {
+    & X:\.venv\Scripts\python.exe -m pip install -r X:\requirements.txt
+} finally {
+    subst X: /d
+}
+```
+
+Keep the committed `prediction/artifacts/` directory available. The saved network,
+imputer, scaler, feature manifest, SHAP background, global SHAP importance,
+training feature ranges and pre-race table are read from that directory.
+
+### Chat
+
+Choose two models in the sidebar. Each submitted message resolves intent and
+entities once and shares one set of results across both answer columns. List-type
+templates can also run their existing companion query to draw the subgraph. Model
+selection applies to future turns. The entity cache, pending clarification and
+historical answers are scoped to the current browser session. Reset clears that
+session and leaves the persisted logs in place.
+
+Try “How many podiums did Charles Leclerc get in 2022?”, followed by “And in
+2020?” and “How many points did he score in 2019?”. To see a clarification,
+ask “How many wins did Schumacher get?” and reply “Michael”. The trace shows
+new and effective entities, template names, Cypher, bound parameters, raw rows,
+and, when returned, a subgraph drawing with node and edge tables and directed
+relationship statements.
+
+Questions outside Formula 1 or the supported knowledge graph capabilities are
+refused. Examples include weather, sprint race results, tyre and car specifications,
+and dates outside 1950–2024. Unsupported wording can require rephrasing.
+Historical gaps such as pit stops before 2011 are handled as missing data.
+The Milestone 2 graph schema is unchanged.
+
+### Podium Prediction
+
+“Predict Lando Norris at the 2024 Miami Grand Prix” opens an editable
+pre-filled form. For manual entry, choose Podium Prediction in the sidebar
+or select Start manual entry after a chat-driven prediction. Press **Predict**
+to score. Editing a field invalidates the displayed result.
+
+Pre-race values come from the Milestone 1 table described above. Driver and
+constructor standings use the previous round. Form and reliability only
+use earlier races. Final grid and qualifying data are available before the
+race. If the requested driver-race has no row, the form shows gray training-median
+defaults. Integer and flag defaults are rounded to valid input types. Manual
+entry starts blank. Feature ranges follow the observed 2003–2024 modeling range
+and natural limits such as 0–1 for rates. The shared feature schema validates
+the 19 inputs, ranges, types, and linked fields. A blank is accepted only where
+the corresponding feature permits a missing value, such as qualifying gap when
+no lap time exists. The saved preprocessing imputes permitted blanks.
+
+The saved model uses its original 19% threshold. The actual finish comes from
+the CSV and appears only in the prediction view. The explanation uses local
+probability-scale SHAP contributions, global SHAP importance and, if available,
+Neo4j facts dated strictly before the scored race. Manual feature entry has no
+race identity for historical context or actual finish.
+
+### Architecture
+
+```mermaid
+flowchart LR
+    UI[Streamlit]
+    P[Intent classification and entity extraction]
+    S[Session cache and clarification]
+    R[Parameterized Cypher retrieval]
+    KG[(Shared Milestone 2 Neo4j graph)]
+    L[Two Groq models with factual fallback]
+    F[Pre-race CSV lookup and feature validation]
+    M[Saved preprocessing and podium model]
+    E[Live SHAP and explanation prompt]
+    O[(JSONL turn log)]
+    UI --> P --> S --> R --> KG
+    R --> L --> UI
+    R --> UI
+    UI --> F
+    S -->|Prediction intent| F
+    F --> M --> E --> UI
+    KG -->|Strictly pre-race facts| E
+    S --> O
+    L --> O
+    E --> O
+```
+
+### Logging and tests
+
+Every submitted chat turn and prediction attempt writes a JSON object to
+`session/turns.jsonl`. Set `F1_TURN_LOG` to choose another existing directory
+and filename. Logs include user text, cache snapshots, retrieved context, actual
+prompts, answers, status and provider metadata. Missing counts are null.
+Configured credentials are redacted. Treat the logs as private conversation data.
+
+```powershell
+.\.venv\Scripts\python.exe -m pytest -q
+.\.venv\Scripts\python.exe -m pytest -q tests/test_member4.py
+```
+
+The Member 4 tests inject external services and exercise the Streamlit UI
+through its application test harness. The existing live Neo4j tests require a
+working Milestone 2 graph. The saved-model tests use the committed artifacts.

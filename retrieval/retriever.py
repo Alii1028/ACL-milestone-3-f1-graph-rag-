@@ -61,17 +61,17 @@ def read_config(path=None):
 # --------------------------------------------------------------------------------------
 # value conversion (rows must be JSON-serialisable for the log and the LLM prompt)
 # --------------------------------------------------------------------------------------
-def _plain(value):
+def _plain(value, round_floats=True):
     if isinstance(value, (Date, DateTime, Time)):
         return value.iso_format()
     if isinstance(value, Duration):
         return str(value)
-    if isinstance(value, float):
+    if isinstance(value, float) and round_floats:
         return round(value, 4)
     if isinstance(value, list):
-        return [_plain(v) for v in value]
+        return [_plain(v, round_floats) for v in value]
     if isinstance(value, dict):
-        return {k: _plain(v) for k, v in value.items()}
+        return {k: _plain(v, round_floats) for k, v in value.items()}
     return value
 
 
@@ -110,10 +110,11 @@ def graph_to_subgraph(graph):
     """neo4j.graph.Graph -> {"nodes", "edges", "statements"} with readable captions."""
     nodes, index = [], {}
     for n in graph.nodes:
-        label = next(iter(n.labels), "Node")
-        props = {k: _plain(v) for k, v in dict(n).items()}
+        labels = sorted(n.labels)
+        label = labels[0] if labels else "Node"
+        props = _plain(dict(n), round_floats=False)
         index[n.element_id] = (label, node_caption(label, props))
-        nodes.append({"id": n.element_id, "label": label, "caption": index[n.element_id][1],
+        nodes.append({"id": n.element_id, "label": label, "labels": labels, "caption": index[n.element_id][1],
                       "key": f"{NODE_KEYS.get(label, 'id')}={props.get(NODE_KEYS.get(label, ''), '')}",
                       "properties": props})
     edges, statements = [], []
@@ -121,7 +122,8 @@ def graph_to_subgraph(graph):
         start, end = rel.start_node.element_id, rel.end_node.element_id
         s_label, s_cap = index.get(start, ("Node", start))
         e_label, e_cap = index.get(end, ("Node", end))
-        edges.append({"source": start, "target": end, "type": rel.type,
+        edges.append({"id": rel.element_id, "source": start, "target": end, "type": rel.type,
+                      "properties": _plain(dict(rel), round_floats=False),
                       "source_caption": s_cap, "target_caption": e_cap})
         statements.append(f"({s_label}: {s_cap})-[:{rel.type}]->({e_label}: {e_cap})")
     return {"nodes": nodes, "edges": edges, "statements": sorted(set(statements))}
@@ -182,9 +184,12 @@ class Retriever:
     # ---- one template --------------------------------------------------------------
     def run_template(self, template, params):
         """Execute one template and return its block (a plain, JSON-serialisable dict)."""
-        full = self.full_params(params)
+        full = {name: (params or {}).get(name) for name in template.params_used}
+        cypher = template.cypher.strip()
+        graph_cypher = template.graph_cypher.strip() if template.graph_cypher else None
         started = time.perf_counter()
-        records, summary, keys = self._query(template.cypher, full)
+        records, _, keys = self._query(cypher, full)
+        raw_rows = [{k: _plain(rec[k], round_floats=False) for k in keys} for rec in records]
         rows = [{k: _plain(rec[k]) for k in keys} for rec in records]
         empty = not rows
         if not empty and template.empty_when_zero:
@@ -192,18 +197,20 @@ class Retriever:
             if empty:
                 rows = []
         subgraph = None
-        if template.is_graph and not empty:
-            subgraph = graph_to_subgraph(self._query(template.graph_cypher, full, Result.graph))
+        if graph_cypher and not empty:
+            subgraph = graph_to_subgraph(self._query(graph_cypher, full, Result.graph))
         return {
             "template": template.name,
             "intent": template.intent,
             "metric": template.metric,
             "description": template.description,
-            "cypher": template.cypher.strip(),
-            "graph_cypher": template.graph_cypher.strip() if template.graph_cypher else None,
-            "params": {k: full[k] for k in template.params_used},
+            "cypher": cypher,
+            "graph_cypher": graph_cypher,
+            "graph_cypher_executed": subgraph is not None,
+            "params": full,
             "columns": list(keys),
             "rows": rows,
+            "raw_rows": raw_rows,
             "empty": empty,
             "message": (template.empty_message or DEFAULT_EMPTY) if empty else None,
             "scope": template.scope,

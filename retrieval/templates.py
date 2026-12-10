@@ -19,6 +19,7 @@ Owner: Member 2 - Graph retrieval
 """
 
 from dataclasses import dataclass, field
+import re
 
 ALL_PARAMS = ("driverId", "driverId2", "constructorId", "circuitId", "raceId",
               "year", "start_year", "end_year", "year1", "year2",
@@ -68,7 +69,8 @@ class Template:
 
 def _t(**kw):
     text = kw["cypher"] + (kw.get("graph_cypher") or "")
-    kw["params_used"] = tuple(p for p in ALL_PARAMS if f"${p}" in text)
+    referenced = set(re.findall(r"\$([A-Za-z_]\w*)", text))
+    kw["params_used"] = tuple(p for p in ALL_PARAMS if p in referenced)
     return Template(**kw)
 
 

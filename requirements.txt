@@ -22,5 +22,9 @@ matplotlib>=3.8
 # LLM layer (Member 3). The key stays in .env (GROQ_API_KEY), which is git-ignored.
 groq>=0.31
 
+# Streamlit UI and subgraph rendering (Graphviz Python package only)
+streamlit>=1.45
+graphviz>=0.20
+
 # tests
 pytest>=8
